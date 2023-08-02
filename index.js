@@ -1,3 +1,3 @@
 export * from './apis';
-export * from './components'
+export * from './examples/domql/components'
 export * from './data'

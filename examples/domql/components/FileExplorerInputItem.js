@@ -6,7 +6,7 @@ import {
   INPUT_C_STATE_HIDDEN,
   INPUT_C_STATE_LOCKED,
   INPUT_STATE_HIDDEN
-} from "../data/TreeStateOptions";
+} from "../../../data/TreeStateOptions";
 
 const DEFAULT_PLACEHOLDER = "Type something";
 

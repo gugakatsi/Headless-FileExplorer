@@ -1,7 +1,7 @@
 import {
   STANDART_FILE,
   STANDART_FOLDER, TREEI_MODE_READ_ONLY, TREEI_MODE_READ_WRITE
-} from "../TreeItemOptions";
+} from "../../../data/TreeItemOptions";
 import {
   FILE_C_STATE_IDLE,
   FILE_STATE_IDLE,
@@ -10,7 +10,7 @@ import {
   INPUT_C_STATE_HIDDEN, INPUT_C_STATE_LOCKED,
   INPUT_STATE_HIDDEN,
   INPUT_STATE_IDLE, INPUT_STATE_LOCKED
-} from "../TreeStateOptions";
+} from "../../../data/TreeStateOptions";
 import { deepClone, deepStringify, objectToString } from "@domql/utils";
 
 const generateId = () => {

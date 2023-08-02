@@ -21,7 +21,7 @@ import {
   FileExplorerExpandableItem,
   FileExplorerFileItem,
   FileExplorerInputItem
-} from "../../components";
+} from "./components";
 import {
   FILE_STATE_RENAME,
   FOLDER_C_STATE_EXPANDED,
