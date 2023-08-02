@@ -1,0 +1,21 @@
+{
+  "name": "headless-fileexplorer",
+  "version": "1.0.0",
+  "description": "Headless file-explorer module for front-end",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@domql/utils": "latest"
+  },
+  "keywords": [
+    "headless",
+    "filexplorer",
+    "react",
+    "angular",
+    "domql"
+  ],
+  "author": "Guga Katsiashvili",
+  "license": "ISC"
+}
