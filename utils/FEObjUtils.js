@@ -1,5 +1,16 @@
 import { deepClone, deepMerge } from "@domql/utils";
 
+export const MultiKeyValue = (
+  keys,
+  value
+) => {
+  const obj = {};
+  keys.forEach((key, i) => {
+    obj[key] = value;
+  });
+  return obj;
+};
+
 export const mergeObjects = (obj1, obj2) => {
   if (!obj2) return obj1;
 

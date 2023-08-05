@@ -1,3 +1,3 @@
 export * from './apis';
-export * from './examples/domql/components'
 export * from './data'
+export * as FEUtils from './utils/FEObjUtils'

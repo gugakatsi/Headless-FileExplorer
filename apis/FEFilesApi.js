@@ -2,13 +2,13 @@ import { CFO_NEW_FILE, CFO_NEW_FOLDER } from "../data";
 import {
   STANDART_FILE,
   STANDART_FOLDER
-} from "../data/TreeItemOptions";
+} from "../data";
 import {
   FILE_C_STATE_ACTIVE,
   FOLDER_C_STATE_EXPANDED,
   INPUT_C_STATE_IDLE,
   INPUT_STATE_IDLE
-} from "../data/TreeStateOptions";
+} from "../data";
 
 import {
   TE_CF_INPUT_CREATED,
@@ -28,7 +28,7 @@ import {
   TE_ITEM_DELETED,
   TE_ITEM_PASTED, TE_ITEM_PASTED_WITHOUT_KEYBOARD,
   TE_ITEM_RENAMED, TE_ITEM_TOGGLED
-} from "../data/TreeEvents";
+} from "../data";
 
 import FEDataApi from "./FEDataApi";
 

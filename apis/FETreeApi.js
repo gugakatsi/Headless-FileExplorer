@@ -18,6 +18,7 @@ import {
   TE_TREE_ITEM_SET,
   TE_TREE_UPDATED
 } from "../data/TreeEvents";
+import {withItemPaths} from "../data/WithItemPaths";
 
 export default class FETreeApi {
   fileTree
@@ -53,13 +54,16 @@ export default class FETreeApi {
   }
 
   setFileTree(tree) {
-    this.fileTree = tree;
+    this.fileTree = withItemPaths(tree);
 
     this.rootApi.eventsApi.triggerEvent(
       {
         eventName: TE_TREE_UPDATED,
       },
-      {}
+      {
+        tree,
+        activeFileTree: this.activeFileTree,
+      }
     )
   }
 

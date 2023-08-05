@@ -16,7 +16,7 @@ import {
   TE_ITEM_TOGGLED,
   TE_TREE_ITEM_DELETE,
   TE_TREE_UPDATED
-} from "../../data/TreeEvents";
+} from "../../data";
 
 // TODO prob move to Utils, Renderer
 const MultiKeyValue = (
