@@ -37,6 +37,9 @@ import {FEInput} from "./FEInput";
 import {PlusSquareIcon} from "@chakra-ui/icons";
 
 export const FETree = (props) => {
+  const {
+    onTreeUpdate,
+  } = props;
 
   const toast = useToast()
 
@@ -81,7 +84,8 @@ export const FETree = (props) => {
           title: 'hello.js',
           fstate: FILE_STATE_IDLE,
           cstate: FILE_C_STATE_IDLE,
-          payload: '',
+          payload: 'https://cdn.pixabay.com/photo/2015/04/23/22/00/tree-736885_1280.jpg',
+          payloadType: 'image',
         },
         {
           type: STANDART_FILE,
@@ -102,6 +106,7 @@ export const FETree = (props) => {
         console.log('Tree', tree);
         // setFeTree(tree);
         // setActiveFeTree(activeFileTree);
+        // if (onTreeUpdate) onTreeUpdate(event, eventData);
       }
     },
     [TE_ITEM_COPIED]: {
@@ -128,8 +133,11 @@ export const FETree = (props) => {
       {
         default: (event, eventData) => {
           const { tree, activeFileTree } = event;
+
           setFeTree(withItemPaths(tree));
           setActiveFeTree(activeFileTree);
+
+          if (onTreeUpdate) onTreeUpdate(event, eventData);
         }
       },
     )
@@ -188,10 +196,9 @@ export const FETree = (props) => {
     }
   };
 
-  const onFileHeaderClick = (file, optionClicked) => {
+  const onFileHeaderClick = (file) => {
     feExplorer[0].fileApi.toggleItem(file.itemPath);
   };
-
 
   // renames
   const onFolderRename = (ev, folder, value) => {
@@ -285,6 +292,7 @@ export const FETree = (props) => {
       display={'flex'}
       flexDirection={'column'}
       width={'15%'}
+      height={'100%'}
     >
       <Button
         onClick={onCreateTopFolderClick}

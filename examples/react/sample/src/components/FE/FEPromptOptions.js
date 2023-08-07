@@ -15,8 +15,10 @@ export const FEPromptOptions = (props) => {
       title,
     } = props;
 
-    const onOptClick = () => {
+    const onOptClick = (event) => {
       console.log('props', props);
+      event.stopPropagation();
+
       const { onOptionClick } = props;
       if (!onOptionClick) return;
       onOptionClick(props)

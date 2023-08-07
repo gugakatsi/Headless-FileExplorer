@@ -25,6 +25,7 @@ export const FEFile = (props) => {
     cstate,
     feID,
     // onEditClick,
+    // onHeaderClick,
   } = props;
 
   const titleInputRef = useRef();
@@ -114,8 +115,13 @@ export const FEFile = (props) => {
     setSecondaryValue(event.target.value)
   }
 
+  const onHeaderClick = () => {
+    if (props.onHeaderClick) props.onHeaderClick(props);
+  }
+
   return(
     <Box
+      onClick={onHeaderClick}
       display={'flex'}
       flexDirection={'row'}
       alignItems={'center'}

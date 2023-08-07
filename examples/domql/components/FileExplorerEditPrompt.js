@@ -8,7 +8,7 @@ import {
 import {
   STANDART_FOLDER,
   TREEI_MODE_DEFAULT
-} from "../../../data/TreeItemOptions";
+} from "../../../data";
 
 export const OnFocusDropdownParent = {
   props: {

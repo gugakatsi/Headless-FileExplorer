@@ -1,27 +1,42 @@
-import './App.css';
+import { useState } from "react";
 
-import { Button, ButtonGroup } from '@chakra-ui/react'
-import { FEFile } from "./components/FEFile";
-import {FEFolder} from "./components/FEFolder";
-import {useState} from "react";
-import {FETree} from "./components/FETree";
+import { Box, Button, ButtonGroup } from '@chakra-ui/react'
+
+import { FETree } from "./components/FE/FETree";
+import { FileNavigation } from "./components/StandartNavigation/FileNavigation";
 
 function App() {
-  const [cstate, setCstate] = useState('IDLE');
+  const [navigationFiles, setNavigationFiles] = useState([]);
 
-  const onFolderArrowClick = () => {
-    setCstate(cstate === 'IDLE' ? 'ACTIVE' : 'IDLE')
+  const updateNavigationState = (event, eventData) => {
+    const { tree, activeFileTree } = event;
+    setNavigationFiles(activeFileTree.activeFiles)
+  }
+
+  const onFeTreeUpdate = (event, eventData) => {
+    updateNavigationState(event, eventData);
   }
 
   return (
-    <div className="App">
-      <h1>
-        Hello Chakra
-      </h1>
-
-      <FETree/>
-
-    </div>
+    <Box
+      width={'100%'}
+      height={'100%'}
+      // bg={'pink'}
+    >
+      <Box
+        height={'100%'}
+        display={'flex'}
+        flexDirection={'row'}
+      >
+        <FETree
+          onTreeUpdate={onFeTreeUpdate}
+        />
+        <FileNavigation
+          displayStyle={'COLUMN'}
+          files={navigationFiles}
+        />
+      </Box>
+    </Box>
   );
 }
 
