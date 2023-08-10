@@ -70,7 +70,7 @@ export default class FETreeApi {
   updateActiveFileTree() {
     this.activeFileTree = this.collectActiveItems(this.fileTree);
 
-    console.log('caftree', this.activeFileTree);
+    console.log('caftree', this.activeFileTree,'index tree', this.activeFileIndexTree);
 
     this.activeFileTree.activeFiles = this.activeFileTree.activeFiles.sort((a, b) => {
       if (
