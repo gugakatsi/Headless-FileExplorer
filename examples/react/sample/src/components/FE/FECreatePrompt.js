@@ -10,7 +10,7 @@ import {
   PopoverTrigger,
   useDisclosure
 } from "@chakra-ui/react";
-import { AddIcon } from "@chakra-ui/icons";
+import {AddIcon, SettingsIcon} from "@chakra-ui/icons";
 
 import { FEPromptOptions } from "./FEPromptOptions";
 
@@ -19,9 +19,16 @@ export const FECreatePrompt = (props) => {
     iconStyle,
     options,
     onOptionClick,
+
+    TriggerComponent,
   } = props;
 
-  const { onOpen, onClose, isOpen } = useDisclosure()
+  const { onOpen, onClose, isOpen, onToggle } = useDisclosure()
+
+  const onToggleWrapper = (event) => {
+    event.stopPropagation();
+    onToggle();
+  }
 
   const onOptionClickWrapper = (optionClicked) => {
     onOptionClick(optionClicked);
@@ -35,12 +42,22 @@ export const FECreatePrompt = (props) => {
       onClose={onClose}
     >
       <PopoverTrigger>
-        <IconButton
-          colorScheme={'inherit'}
-          aria-label={'Search database'}
-          icon={<AddIcon />}
-          { ...iconStyle }
-        />
+        <>
+          {
+            TriggerComponent ?
+              TriggerComponent({
+                onClick: onToggleWrapper,
+              })
+              :
+              <IconButton
+                onClick={onToggleWrapper}
+                colorScheme={'inherit'}
+                aria-label={'Search database'}
+                icon={<AddIcon />}
+                { ...iconStyle }
+              />
+          }
+        </>
       </PopoverTrigger>
       <PopoverContent>
         <PopoverArrow />

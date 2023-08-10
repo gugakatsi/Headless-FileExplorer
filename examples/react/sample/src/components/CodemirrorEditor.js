@@ -9,11 +9,15 @@ export const CodemirrorEditor = (props) => {
   const {
     instanceRef,
     codePayload,
+
+    onCodeChange,
   } = props;
 
   const onChange = React.useCallback((value, viewUpdate) => {
-    console.log('value:', value);
+    onCodeChange(value);
   }, []);
+
+  const { code } = codePayload;
 
   return (
     <Box
@@ -23,7 +27,7 @@ export const CodemirrorEditor = (props) => {
     >
       <CodeMirror
         ref={instanceRef}
-        value="console.log('hello world!');"
+        value={code}
         extensions={[javascript({ jsx: true })]}
         onChange={onChange}
         style={{

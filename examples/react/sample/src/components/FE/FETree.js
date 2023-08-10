@@ -35,160 +35,51 @@ import { FEFolder } from "./FEFolder";
 import { FEFile } from "./FEFile";
 import {FEInput} from "./FEInput";
 import {PlusSquareIcon} from "@chakra-ui/icons";
+import {FECreateTopItemButton} from "./FECreateTopItemButton";
 
 export const FETree = (props) => {
   const {
     onTreeUpdate,
+    feExplorer,
+
+    feTree,
+    setFeTree,
+    activeFeTree,
+    setActiveFeTree,
   } = props;
 
-  const toast = useToast()
-
-  const [feTree, setFeTree] = useState(withItemPaths([
-    {
-      title: 'SCRIPTS',
-      type: STANDART_FOLDER,
-      cstate: FOLDER_C_STATE_IDLE,
-      fstate: FOLDER_STATE_IDLE,
-      children: [
-        {
-          type: STANDART_FILE,
-          title: 'index.js',
-          fstate: FILE_STATE_IDLE,
-          cstate: FILE_C_STATE_IDLE,
-          payload: 'wind',
-        },
-        {
-          type: STANDART_FILE,
-          title: 'sample.js',
-          fstate: FILE_STATE_IDLE,
-          cstate: FILE_C_STATE_IDLE,
-          payload: '',
-        },
-        {
-          type: STANDART_FILE,
-          title: 'index.html',
-          fstate: FILE_STATE_IDLE,
-          cstate: FILE_C_STATE_IDLE,
-          payload: '',
-        }
-      ],
-    },
-    {
-      type: STANDART_FOLDER,
-      title: 'CODES?',
-      cstate: FOLDER_C_STATE_IDLE,
-      fstate: FOLDER_STATE_IDLE,
-      children: [
-        {
-          type: STANDART_FILE,
-          title: 'hello.js',
-          fstate: FILE_STATE_IDLE,
-          cstate: FILE_C_STATE_IDLE,
-          payload: 'https://cdn.pixabay.com/photo/2015/04/23/22/00/tree-736885_1280.jpg',
-          payloadType: 'image',
-        },
-        {
-          type: STANDART_FILE,
-          title: 'index.html',
-          fstate: FILE_STATE_IDLE,
-          cstate: FILE_C_STATE_IDLE,
-          payload: '',
-        }
-      ],
-    }
-  ]));
-  const [activeFeTree, setActiveFeTree] = useState({ activeFiles: [], activeFolders: [] });
-
-  const feEventHandler = {
-    [TE_TREE_UPDATED]: {
-      default: (event, eventData) => {
-        const { tree, activeFileTree } = event;
-        console.log('Tree', tree);
-        // setFeTree(tree);
-        // setActiveFeTree(activeFileTree);
-        // if (onTreeUpdate) onTreeUpdate(event, eventData);
-      }
-    },
-    [TE_ITEM_COPIED]: {
-      default: () => {
-        toast({
-          title: 'Copied',
-          description: "Content <type> copied to your clipboard",
-          status: 'success',
-          duration: 900,
-          isClosable: true,
-        })
-      },
-    },
-    ...FEUtils.MultiKeyValue(
-      [
-        TE_ITEM_CREATED,
-        TE_INPUT_CREATED,
-        TE_ITEM_DELETED,
-        TE_TREE_ITEM_DELETE,
-        TE_ITEM_TOGGLED,
-        TE_ITEM_RENAMED,
-        TE_ITEM_PASTED_WITHOUT_KEYBOARD
-      ],
-      {
-        default: (event, eventData) => {
-          const { tree, activeFileTree } = event;
-
-          setFeTree(withItemPaths(tree));
-          setActiveFeTree(activeFileTree);
-
-          if (onTreeUpdate) onTreeUpdate(event, eventData);
-        }
-      },
-    )
-  };
-
-  const feExplorer = useState(new FileExploreApi(
-    {},
-    {
-      initialData: {
-        fileTree: feTree,
-        activeFileTree: activeFeTree || { activeFiles: [], activeFolders: [] },
-      },
-      props: {
-        clipboardProvider: navigator.clipboard,
-        eventHandler: feEventHandler,
-      }
-    }
-  ))
-
   const onFolderArrowClick = (folder) => {
-    feExplorer[0].fileApi.toggleItem(folder.itemPath)
+    feExplorer.fileApi.toggleItem(folder.itemPath)
   };
 
   const onFolderEditClick = (folder, optionClicked) => {
     const optionKey = EditFolderOptions.kv[optionClicked.title];
 
     if (optionKey === EFO_RENAME) {
-      feExplorer[0].fileApi.rename(folder.itemPath)
+      feExplorer.fileApi.rename(folder.itemPath)
     } else if (optionKey === EFO_DELETE) {
-      feExplorer[0].fileApi.delete(folder.itemPath)
+      feExplorer.fileApi.delete(folder.itemPath)
     }
   };
 
   const onFolderPlusClick = (folder, optionClicked) => {
     const optionKey = CreateFileOptions.kv[optionClicked.title];
-    feExplorer[0].fileApi.create(optionKey, [...folder.itemPath, 'children']);
+    feExplorer.fileApi.create(optionKey, [...folder.itemPath, 'children']);
   };
 
   const onFileEditClick = (file, optionClicked) => {
     const optionKey = EditFileOptions.kv[optionClicked.title];
 
     if (optionKey === EFO_RENAME) {
-      feExplorer[0].fileApi.rename(file.itemPath)
+      feExplorer.fileApi.rename(file.itemPath)
     } else if (optionKey === EFO_DELETE) {
-      feExplorer[0].fileApi.delete(file.itemPath)
+      feExplorer.fileApi.delete(file.itemPath)
     } else if (optionKey === EFO_COPY) {
-      feExplorer[0].fileApi.copy(
+      feExplorer.fileApi.copy(
         file.itemPath,
       )
     } else if (optionKey === EFO_PASTE) {
-      feExplorer[0].fileApi.paste(
+      feExplorer.fileApi.paste(
         file.itemPath,
         null,
         null
@@ -197,12 +88,12 @@ export const FETree = (props) => {
   };
 
   const onFileHeaderClick = (file) => {
-    feExplorer[0].fileApi.toggleItem(file.itemPath);
+    feExplorer.fileApi.toggleItem(file.itemPath);
   };
 
   // renames
   const onFolderRename = (ev, folder, value) => {
-    feExplorer[0].fileApi.CALLBACKS['RENAME'].finishTyping(
+    feExplorer.fileApi.CALLBACKS['RENAME'].finishTyping(
       {
         ...folder,
         title: value,
@@ -211,7 +102,7 @@ export const FETree = (props) => {
   }
 
   const onFileRename = (ev, file, value) => {
-    feExplorer[0].fileApi.CALLBACKS['RENAME'].finishTyping(
+    feExplorer.fileApi.CALLBACKS['RENAME'].finishTyping(
       {
         ...file,
         title: value,
@@ -219,9 +110,11 @@ export const FETree = (props) => {
     )
   }
 
-  const onCreateTopFolderClick = () => {
-    // TODO top level folder / file creation
-    feExplorer[0].fileApi.create(CFO_NEW_FOLDER, []);
+  const onCreateTopFolderClick = (optionClicked) => {
+    const optionKey = CreateFileOptions.kv[optionClicked.title];
+    feExplorer.fileApi.create(optionKey, [], {
+      newItemPathOverride: [ `${feTree.length}` ],
+    });
   };
 
   const isFolderAndExists = (item) => (
@@ -241,7 +134,8 @@ export const FETree = (props) => {
           { ...item }
           title={item.title}
           onSubmit={(event, item, value) => {
-            feExplorer[0].fileApi.CALLBACKS['CREATE'].finishTyping({
+            alert('create XYZ');
+            feExplorer.fileApi.CALLBACKS['CREATE'].finishTyping({
               ...item,
               title: value
             })
@@ -294,35 +188,12 @@ export const FETree = (props) => {
       width={'15%'}
       height={'100%'}
     >
-      <Button
-        onClick={onCreateTopFolderClick}
-        leftIcon={<PlusSquareIcon />}
-        colorScheme='teal'
-        variant='solid'
-      >
-        New Folder
-      </Button>
+      <FECreateTopItemButton
+        onCreateClick={onCreateTopFolderClick}
+      />
       {
-        feTree.map((folder, i) => {
-          if (isFolderAndExists(folder)) {
-            return(
-              <FEFolder
-                key={folder.title}
-                onRename={onFolderRename}
-                onArrowClick={onFolderArrowClick}
-                onEditClick={onFolderEditClick}
-                onCreateClick={onFolderPlusClick}
-                title={folder.title}
-                { ...folder }
-              >
-                {
-                  folder.children.map((item, i) => {
-                    return renderFolderChildren(item)
-                  })
-                }
-              </FEFolder>
-            )
-          }
+        feTree.map((item, i) => {
+          return renderFolderChildren(item)
         })
       }
     </Box>

@@ -52,6 +52,9 @@ export const FileNavigation = (props) => {
   const {
     files,
     displayStyle,
+
+    closeNavigationTab,
+    onNavigationTabContentChange,
   } = props;
 
   const parentStyle =  GRID_MODE_PROP_MAP[displayStyle || 'SQUARE'].parent(files);
@@ -67,6 +70,8 @@ export const FileNavigation = (props) => {
         files.map((f, i) => {
           return(
             <StandartNavigationPreview
+              onClose={closeNavigationTab}
+              onContentChange={onNavigationTabContentChange}
               containerStyle={childStyle}
               feItem={f}
               payload={f.payload}

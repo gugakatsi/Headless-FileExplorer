@@ -8,10 +8,12 @@ import { SimpleImagePreview } from "../SimpleImagePreview";
 
 export const StandartNavigationPreview = (props) => {
   const {
-    onClose,
     feItem,
 
     containerStyle,
+
+    onClose,
+    onContentChange,
   } = props;
 
   const {
@@ -32,15 +34,23 @@ export const StandartNavigationPreview = (props) => {
     onClose(feItem)
   }
 
+  const onContentChangeWrapper = (newContent) => {
+    if (onContentChange) onContentChange(feItem, newContent)
+  }
+
   const renderPreview = () => {
     if (payloadType === 'code') {
       return(
         <CodemirrorEditor
           instanceRef={codemirrorInstance}
-          codePayload={payload}
+          codePayload={{
+            code: payload,
+          }}
+          onCodeChange={onContentChangeWrapper}
         />
       )
     } else if (payloadType === 'image') {
+      // TODO wrap with `content changer`
       return(
         <SimpleImagePreview
           imagePayload={{
@@ -56,6 +66,7 @@ export const StandartNavigationPreview = (props) => {
         codePayload={{
           code: payload,
         }}
+        onCodeChange={onContentChangeWrapper}
       />
     );
   };

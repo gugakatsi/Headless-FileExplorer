@@ -45,6 +45,9 @@ export const FEPromptOptions = (props) => {
         options.map((option, i) => {
           return(
             <Option
+              key={
+                `${option.title}-${i}`
+              }
               { ...option }
               onOptionClick={props.onOptionClick}
             />
