@@ -5,7 +5,7 @@ const defaultWithItemsPathsOpts = {
   generatePaths: true,
 };
 
-const generateId = () => {
+export const generateId = () => {
   return Date.now().toString(36) + Math.random().toString(36).substring(2, 5);
 }
 
@@ -13,7 +13,7 @@ export const withItemPaths = (treeData, path = [], opts = {}) => {
   const options = { ...defaultWithItemsPathsOpts, ...opts };
   const {
     generateIds,
-    generatePath,
+    generatePaths,
   } = options;
 
   return treeData.map((item, i) => {
@@ -22,11 +22,11 @@ export const withItemPaths = (treeData, path = [], opts = {}) => {
     const newItem = {
       ...item,
       id: (!generateIds && item.id) ? item.id :  generateId(),
-      itemPath: (!generatePath && item.itemPath) ? item.itemPath : newPath,
+      itemPath: (!generatePaths && item.itemPath) ? item.itemPath : newPath,
     };
 
     if (item.type === STANDART_FOLDER) {
-      newItem.children = withItemPaths(item.children, [...newPath, 'children'], opts);
+      newItem.children = withItemPaths(item.children, [...newPath, 'children'], options);
     }
 
     return newItem;

@@ -49,38 +49,43 @@ export const FETree = (props) => {
   } = props;
 
   const onFolderArrowClick = (folder) => {
-    feExplorer.fileApi.toggleItem(folder.itemPath)
+    console.log('FOLDER', folder)
+    feExplorer.fileApi.toggleItem(folder.id)
   };
 
   const onFolderEditClick = (folder, optionClicked) => {
     const optionKey = EditFolderOptions.kv[optionClicked.title];
 
     if (optionKey === EFO_RENAME) {
-      feExplorer.fileApi.rename(folder.itemPath)
+      feExplorer.fileApi.rename(folder.id)
     } else if (optionKey === EFO_DELETE) {
-      feExplorer.fileApi.delete(folder.itemPath)
+      feExplorer.fileApi.delete(folder.id)
     }
   };
 
   const onFolderPlusClick = (folder, optionClicked) => {
     const optionKey = CreateFileOptions.kv[optionClicked.title];
-    feExplorer.fileApi.create(optionKey, [...folder.itemPath, 'children']);
+    // FIXME
+    feExplorer.fileApi.create(optionKey, folder.id, {
+      newItemPathOverride: [...folder.itemPath, 'children'],
+    });
   };
 
   const onFileEditClick = (file, optionClicked) => {
     const optionKey = EditFileOptions.kv[optionClicked.title];
 
+    // FIXME api - take file/folder directly not ID or Path
     if (optionKey === EFO_RENAME) {
-      feExplorer.fileApi.rename(file.itemPath)
+      feExplorer.fileApi.rename(file.id)
     } else if (optionKey === EFO_DELETE) {
-      feExplorer.fileApi.delete(file.itemPath)
+      feExplorer.fileApi.delete(file.id)
     } else if (optionKey === EFO_COPY) {
       feExplorer.fileApi.copy(
-        file.itemPath,
+        file.id,
       )
     } else if (optionKey === EFO_PASTE) {
       feExplorer.fileApi.paste(
-        file.itemPath,
+        file.id,
         null,
         null
       )
@@ -88,7 +93,7 @@ export const FETree = (props) => {
   };
 
   const onFileHeaderClick = (file) => {
-    feExplorer.fileApi.toggleItem(file.itemPath);
+    feExplorer.fileApi.toggleItem(file.id);
   };
 
   // renames
@@ -112,7 +117,7 @@ export const FETree = (props) => {
 
   const onCreateTopFolderClick = (optionClicked) => {
     const optionKey = CreateFileOptions.kv[optionClicked.title];
-    feExplorer.fileApi.create(optionKey, [], {
+    feExplorer.fileApi.create(optionKey, null, {
       newItemPathOverride: [ `${feTree.length}` ],
     });
   };

@@ -159,11 +159,11 @@ function App() {
   }
 
   const closeNavigationTab = (file) => {
-    feApi[0].fileApi.toggleItem(file.itemPath);
+    feApi[0].fileApi.toggleItem(file.id);
   };
 
   const onNavigationTabContentChange = (file, newContent) => {
-    feApi[0].fileApi.paste(file.itemPath, newContent);
+    feApi[0].fileApi.paste(file.id, newContent);
   };
 
   return (
