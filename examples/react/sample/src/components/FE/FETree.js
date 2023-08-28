@@ -139,7 +139,6 @@ export const FETree = (props) => {
           { ...item }
           title={item.title}
           onSubmit={(event, item, value) => {
-            alert('create XYZ');
             feExplorer.fileApi.CALLBACKS['CREATE'].finishTyping({
               ...item,
               title: value

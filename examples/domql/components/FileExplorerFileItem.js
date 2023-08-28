@@ -6,11 +6,11 @@ import {
   FILE_STATE_IDLE,
   FILE_STATE_RENAME,
   FOLDER_STATE_RENAME
-} from "../../../data/TreeStateOptions";
+} from "../../../src/data/TreeStateOptions";
 import {
   STANDART_FILE,
   STANDART_FOLDER
-} from "../../../data/TreeItemOptions";
+} from "../../../src/data/TreeItemOptions";
 
 export const EditableTitle = {
   props: ({ state, props }) => {

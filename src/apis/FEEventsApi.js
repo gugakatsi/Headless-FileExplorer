@@ -1,26 +1,26 @@
 import { deepClone } from "@domql/utils";
-import { TE_FILE_TOGGLED, TE_FOLDER_TOGGLED, TE_ITEM_TOGGLED } from "../data/TreeEvents";
-import { STANDART_FOLDER } from "../data/TreeItemOptions";
+
+import type {eventLogs, eventLog} from "../types/FEEvents";
 
 export default class FEEventsApi {
-  eventLog = [];
+  eventLog: eventLogs = [];
 
   constructor(rootApi) {
     this.rootApi = rootApi;
   }
 
-  triggerEvent(event, eventData) {
+  triggerEvent(event: event, eventData: eventData) {
     const { eventName } = event;
 
     if (!this.rootApi.eventHandler[eventName]) {
-      console.log('UNCH ', eventName);
+      throw Error('FEEvents Error no such event ' + eventName)
     }
 
     this.rootApi.eventHandler[eventName].default(
       {
         lastEventName: this.rootApi.eventsApi.getLastEvent(),
-        tree: this.rootApi.treeApi.fileTree,
-        activeFileTree: this.rootApi.treeApi.activeFileTree,
+        tree: this.rootApi.treeApi.tree,
+        activeFileTree: this.rootApi.treeApi.activeTree,
         ...event,
       },
       {
@@ -33,7 +33,7 @@ export default class FEEventsApi {
     );
   }
 
-  pushEvent(event) {
+  pushEvent(event: event) { // pushEventInHistoryStack
     this.eventLog.push(event);
   }
 
@@ -41,7 +41,7 @@ export default class FEEventsApi {
     this.eventLog.pop();
   }
 
-  getLastEvent() {
+  getLastEvent(): eventLog {
     const log = deepClone(this.eventLog);
     return log[log.length - 1];
   }

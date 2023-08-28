@@ -48,6 +48,11 @@ class FileExploreApi {
     },
     eventHandler: {
       // File layer
+      ['FORCE_UPDATE_TREE']: {
+        default: (event, eventData) => {
+          console.log('FORCE UPDATED TREE', event.tree);
+        }
+      },
       [TE_ITEM_TOGGLED]: {
         default: (event, eventData) => {
           console.log('event', event, 'data', eventData);

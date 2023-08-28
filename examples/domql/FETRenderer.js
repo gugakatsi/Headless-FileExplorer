@@ -8,7 +8,7 @@ import {
   STANDART_FILE_DEPRECATED,
   STANDART_FOLDER,
   STANDART_FOLDER_DEPRECATED
-} from "../../data";
+} from "../../src/data";
 import {
   CFO_NEW_FILE,
   CFO_NEW_FOLDER,
@@ -16,7 +16,7 @@ import {
   EFO_DELETE,
   EFO_PASTE,
   EFO_RENAME
-} from "../../data";
+} from "../../src/data";
 import {
   FileExplorerExpandableItem,
   FileExplorerFileItem,
@@ -26,7 +26,7 @@ import {
   FILE_STATE_RENAME,
   FOLDER_C_STATE_EXPANDED,
   FOLDER_STATE_RENAME
-} from "../../data";
+} from "../../src/data";
 
 export const renderFETree = (treeData, path = []) => {
   const fileDomqlTree = [];

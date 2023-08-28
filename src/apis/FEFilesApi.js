@@ -1,4 +1,12 @@
-import {CFO_NEW_FILE, CFO_NEW_FOLDER, generateId, withItemPaths} from "../data";
+// @flow
+
+import {
+  CFO_NEW_FILE,
+  CFO_NEW_FOLDER,
+  generateId,
+  withItemPaths
+} from "../data";
+
 import {
   STANDART_FILE,
   STANDART_FOLDER
@@ -37,10 +45,29 @@ import {
 import FEDataApi from "./FEDataApi";
 import { deepClone } from "@domql/utils";
 
+import type {
+  basicTreeItem,
+  treeItemId,
+  treeItemPath
+} from "../types/FETree";
+import type {
+  createItemOptions, createTreeItem,
+  operationCallbacks,
+  pasteItemOptions,
+  pasteItemPayload,
+  toggleItemOptions
+} from "../types/FEFiles";
+import type {
+  event,
+  eventData,
+} from "../types/FEEvents";
+
 export default class FEFilesApi {
-  CALLBACKS = {
+  rootApi: Object // TODO intro flow interfaces ?
+
+  CALLBACKS: operationCallbacks = {
     'RENAME': {
-      finishTyping: (item) => {
+      finishTyping: (item: basicTreeItem) => {
         const { id } = item;
 
         let itemToUpdate = this.rootApi.treeApi.findItem(id)
@@ -49,17 +76,14 @@ export default class FEFilesApi {
         this.rootApi.treeApi.setItem(id, itemToUpdate);
 
         // Sort item
-        // this.rootApi.treeApi.sortItem(id);
-
-        // force reiterate
-        console.log('rename tree', this.rootApi.treeApi.fileTree);
+        this.rootApi.treeApi.sortItem(id);
 
         this.rootApi.eventHandler[TE_ITEM_RENAMED].default(
           {
             eventName: TE_ITEM_RENAMED,
             subEventName: item.type === STANDART_FOLDER ? TE_FOLDER_RENAMED : TE_FILE_RENAMED,
-            tree: this.rootApi.treeApi.fileTree,
-            activeFileTree: this.rootApi.treeApi.activeFileTree,
+            tree: this.rootApi.treeApi.tree,
+            activeFileTree: this.rootApi.treeApi.activeTree,
           },
           {
             // itemBefore: { ? }
@@ -69,12 +93,11 @@ export default class FEFilesApi {
       },
     },
     'CREATE': {
-      typing: (item) => {
+      typing: (item: basicTreeItem) => {
         // TODO validate input
       },
-      finishTyping: (item) => {
+      finishTyping: (item: basicTreeItem) => {
         const { id } = item;
-        console.log('CRT CALL', item);
 
         // INPUT VALIDATION if name is less than 1 characters delete it
         if (!item.title) {
@@ -86,7 +109,6 @@ export default class FEFilesApi {
           this.rootApi.treeApi.deleteItem(id);
           return;
         }
-        //
 
         const creationType = item.type === CFO_NEW_FILE ? STANDART_FILE : STANDART_FOLDER;
         let createdItem = FEDataApi.getDataForItem(
@@ -101,14 +123,14 @@ export default class FEFilesApi {
 
         // this.rootApi.treeApi.deleteItem(itemPath);
         this.rootApi.treeApi.setItem(id, createdItem);
-        // this.rootApi.treeApi.sortItem(itemPath);
+        this.rootApi.treeApi.sortItem(id);
 
         this.rootApi.eventHandler[TE_ITEM_CREATED].default(
           {
             eventName: TE_ITEM_CREATED,
             subEventName: item.type === STANDART_FOLDER ? TE_FOLDER_CREATED : TE_FILE_CREATED,
-            tree: this.rootApi.treeApi.fileTree,
-            activeFileTree: this.rootApi.treeApi.activeFileTree,
+            tree: this.rootApi.treeApi.tree,
+            activeFileTree: this.rootApi.treeApi.activeTree,
           },
           {
             // itemBefore: { ? }
@@ -122,12 +144,12 @@ export default class FEFilesApi {
     'PASTE': {},
   };
 
-  constructor(rootApi) {
+  constructor(rootApi: Object) {
     this.rootApi = rootApi;
   }
 
-  toggleItem(id, options = { treeRootStateUpdate: true }) {
-    console.log('def opts', options);
+  // What id ?
+  toggleItem(id: treeItemId, options?: toggleItemOptions) {
     // itemPath will look like: key1 - key2 - key3
     // 1. Find item
     // 2. Folder - expand File - make active
@@ -171,17 +193,19 @@ export default class FEFilesApi {
     );
   }
 
-  create(createType, id, opts = {}) {
+  // TODO export createType
+  create(createType: createTreeItem, id: treeItemId, opts?: createItemOptions = {}) {
     const {
       newItemPathOverride
     } = opts;
 
-    let item;
-    let newItemPath;
+    let item: basicTreeItem;
+    let newItemPath: treeItemPath = [];
 
     if (id) {
       item = this.rootApi.treeApi.findItem(id);
       newItemPath = newItemPathOverride ||
+        // $FlowIgnore
         Array.isArray(item) ? item.itemPath : [ ...item.itemPath, ...[ `${new Date()}` ] ];
     }
 
@@ -214,7 +238,7 @@ export default class FEFilesApi {
         parentItem !== undefined &&
         parentItem.cstate !== FOLDER_C_STATE_EXPANDED
       ) {
-        this.toggleItem(parentItem.id, { treeRootStateUpdate: true });
+        this.toggleItem(parentItem.id, { treeRootUpdate: true });
       }
     }
 
@@ -237,7 +261,7 @@ export default class FEFilesApi {
     // 5. Callback: Sort Folder/Subfiles which it will be
   }
 
-  delete(id) {
+  delete(id: treeItemId) {
     // 1. Delete Folder/File with It's children from Tree
     // 2. Sort Folders or Files
     // 3. Update tree
@@ -260,7 +284,7 @@ export default class FEFilesApi {
     )
   }
 
-  rename(id) {
+  rename(id: treeItemId) {
     let itemToUpdate = this.rootApi.treeApi.findItem(id);
 
     let command = 'GO_FILE_RENAME';
@@ -286,8 +310,8 @@ export default class FEFilesApi {
     // 5. Callback: sort Folder/Files
   }
 
-  async copy(id) {
-    const callback = (item, eventData) => {
+  async copy(id: treeItemId) {
+    const callback = (item: basicTreeItem, eventData: eventData) => {
       this.rootApi.eventsApi.triggerEvent(
         {
           eventName: TE_ITEM_COPIED,
@@ -320,11 +344,11 @@ export default class FEFilesApi {
     // 3. If callback provided do callback ( maybe alert )
   }
 
-  paste(id, payload, options = { treeRootStateUpdate: true }) {
+  paste(id: treeItemId, payload: pasteItemPayload, options?: pasteItemOptions) {
     // 1. Find item
     // 2. Update item's payload in Tree
     // 3. Callback ( maybe updating code in separate codemirror )
-    const callback = (item, eventData) => {
+    const callback = (item: basicTreeItem, eventData: eventData) => {
       this.rootApi.eventsApi.triggerEvent(
         {
           eventName: payload ? TE_ITEM_PASTED : TE_ITEM_PASTED_WITHOUT_KEYBOARD,

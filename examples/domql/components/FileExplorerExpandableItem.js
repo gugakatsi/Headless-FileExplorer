@@ -2,9 +2,9 @@ import { WiderButton } from "@symbo.ls/ui";
 import { FileExplorerCreatePrompt } from "./FileExplorerCreatePrompt";
 import { FileExplorerEditPrompt } from "./FileExplorerEditPrompt";
 import { EditableTitle } from "./FileExplorerFileItem";
-import { FOLDER_C_STATE_DELETED, FOLDER_C_STATE_EXPANDED } from "../../../data/TreeStateOptions";
+import { FOLDER_C_STATE_DELETED, FOLDER_C_STATE_EXPANDED } from "../../../src/data/TreeStateOptions";
 import { PlaygroundWiderButton } from "../../components/PlaygroundWiderButton";
-import { TREEI_MODE_READ_ONLY } from "../../../data/TreeItemOptions";
+import { TREEI_MODE_READ_ONLY } from "../../../src/data/TreeItemOptions";
 
 export const FileExplorerExpandableItem = {
   extend: 'Flex',

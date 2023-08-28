@@ -1,3 +1,5 @@
+// @flow
+
 export const TE_ITEM_TOGGLED = 'TE_ITEM_TOGGLED';
 export const TE_FILE_TOGGLED = 'TE_FILE_TOGGLED';
 export const TE_FOLDER_TOGGLED = 'TE_FOLDER_TOGGLED';

@@ -1,11 +1,11 @@
-import { STANDART_FOLDER } from "../data"
+import { STANDART_FOLDER } from "./index"
 
 const defaultWithItemsPathsOpts = {
   generateIds: true,
   generatePaths: true,
 };
 
-export const generateId = () => {
+  export const generateId = () => {
   return Date.now().toString(36) + Math.random().toString(36).substring(2, 5);
 }
 

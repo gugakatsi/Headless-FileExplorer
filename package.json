@@ -1,14 +1,8 @@
 {
   "name": "headless-fileexplorer",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Headless file-explorer module for front-end",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "dependencies": {
-    "@domql/utils": "latest"
-  },
+  "main": "lib/index.js",
   "keywords": [
     "headless",
     "filexplorer",
@@ -17,5 +11,18 @@
     "domql"
   ],
   "author": "Guga Katsiashvili",
-  "license": "ISC"
+  "license": "ISC",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "flow-remove-types src/ -d lib/",
+    "prepublish": "npm run build",
+    "flow": "flow"
+  },
+  "dependencies": {
+    "@domql/utils": "latest"
+  },
+  "devDependencies": {
+    "flow-bin": "^0.215.1",
+    "flow-remove-types": "^2.215.1"
+  }
 }

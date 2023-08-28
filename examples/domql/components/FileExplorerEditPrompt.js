@@ -1,14 +1,14 @@
 import {
   EditFileOptions,
   EditFolderOptions
-} from "../../../data";
+} from "../../../src/data";
 import {
   PlaygroundWiderButton
 } from "../../components/PlaygroundWiderButton";
 import {
   STANDART_FOLDER,
   TREEI_MODE_DEFAULT
-} from "../../../data";
+} from "../../../src/data";
 
 export const OnFocusDropdownParent = {
   props: {

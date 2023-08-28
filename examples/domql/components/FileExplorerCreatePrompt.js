@@ -1,7 +1,7 @@
 import { OnFocusDropdownParent } from "./FileExplorerEditPrompt";
-import { CreateFileOptions, EditFileOptions, EditFolderOptions } from "../../../data";
+import { CreateFileOptions, EditFileOptions, EditFolderOptions } from "../../../src/data";
 import { PlaygroundWiderButton } from "../../components/PlaygroundWiderButton";
-import { STANDART_FOLDER, TREEI_MODE_DEFAULT } from "../../../data/TreeItemOptions";
+import { STANDART_FOLDER, TREEI_MODE_DEFAULT } from "../../../src/data/TreeItemOptions";
 
 export const FileExplorerCreatePrompt = {
   extend: [PlaygroundWiderButton, OnFocusDropdownParent],

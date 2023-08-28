@@ -4,7 +4,7 @@
 import { Flex }from '@symbo.ls/uikit';
 
 import { renderFETree } from "./FETRenderer";
-import FileExploreApi from "../../apis/FileExploreApi";
+import FileExploreApi from "../../src/apis/FileExploreApi";
 import {
   TE_INPUT_CREATED,
   TE_ITEM_COPIED,
@@ -16,7 +16,7 @@ import {
   TE_ITEM_TOGGLED,
   TE_TREE_ITEM_DELETE,
   TE_TREE_UPDATED
-} from "../../data";
+} from "../../src/data";
 
 // TODO prob move to Utils, Renderer
 const MultiKeyValue = (

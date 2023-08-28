@@ -1,3 +1,5 @@
+// @flow
+
 // Get initial datas for treeItem(s)
 import {
   CFO_NEW_FILE,
@@ -6,34 +8,37 @@ import {
 import {
   STANDART_FILE,
   STANDART_FOLDER
-} from "../data/TreeItemOptions";
+} from "../data";
 
 import { mergeObjects } from "../utils/FEObjUtils";
 
+import type {treeItemBasicData, treeItemTypeDataMap} from "../types/FEData";
+import type {treeItemType} from "../types/FETree";
+
 export default class FEDataApi {
-  static INPUT_SLOT_DATA = {
+  static INPUT_SLOT_DATA: treeItemBasicData = {
     type: 'INPUT_SLOT',
     title: '...',
   };
-  static NEW_FILE_DATA = {
+  static NEW_FILE_DATA: treeItemBasicData = {
     type: CFO_NEW_FILE,
     title: 'Create new file',
   };
-  static NEW_FOLDER_DATA = {
+  static NEW_FOLDER_DATA: treeItemBasicData = {
     type: CFO_NEW_FOLDER,
     title: 'Create new folder',
   };
-  static STANDART_FOLDER_DATA = {
+  static STANDART_FOLDER_DATA: treeItemBasicData = {
     type: STANDART_FOLDER,
     title: 'Sample folder title',
     children: []
   };
-  static STANDART_FILE_DATA = {
+  static STANDART_FILE_DATA: treeItemBasicData = {
     type: STANDART_FILE,
     title: 'Sample file title',
   };
 
-  static typeMap = {
+  static typeMap: treeItemTypeDataMap = {
     ['INPUT_SLOT']: FEDataApi.INPUT_SLOT_DATA,
     [CFO_NEW_FILE]: FEDataApi.NEW_FILE_DATA,
     [CFO_NEW_FOLDER]: FEDataApi.NEW_FOLDER_DATA,
@@ -41,14 +46,15 @@ export default class FEDataApi {
     [STANDART_FILE]: FEDataApi.STANDART_FILE_DATA,
   };
 
-  constructor(rootApi) {
+  constructor(rootApi: Object) {
+    // $FlowIgnore
     this.rootApi = rootApi;
   }
 
-  static getDataForItem(type, prefilledData) {
+  // TODO merging maybe not good idea ? -> treeItemBasicData
+  static getDataForItem(type: treeItemType, prefilledData: Object): Object {
     if (!FEDataApi.typeMap[type]) {
-      console.log('Error no such type tree item data - ', type);
-      return { error: 'error message' };
+      throw Error('Error no such type tree item data - ' + type)
     }
     return mergeObjects(FEDataApi.typeMap[type], prefilledData);
   }
