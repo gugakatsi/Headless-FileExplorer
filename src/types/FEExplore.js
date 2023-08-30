@@ -1,29 +1,42 @@
 // @flow
 
 import type { tree, activeTree } from './FETree';
+import type {event, eventData, TreeEvent} from "./FEEvents";
+import {InputValidationEvents} from "./FEFiles";
 
 // type - options ( in constructor )
 // type - exploreProps ( in spreadProps )
 // type - exploreProp
 
-// TODO eventHandler
-export type eHandler = {
-  default: Function,
+export type propsToMerge = Array<string>;
+
+export type inputValidators = Map<InputValidationEvents, { default: (event: event, eventData: eventData) => void }>
+
+export type defaultProps = {
+  inputValidators: inputValidators,
+  eventHandler: eventHandler,
+  clipboardProvider?: Object;
 }
 
-export type eventHandler = {
-  [key: string]: eHandler,
+export type props = {
+  [key: string]: eventHandler | clipboardProvider | Object,
 }
+
+export type clipboardProvider = Object;
+
+// TODO eventHandler func
+export type eHandler = {
+  default: (event: event, eventData: eventData) => void,
+}
+
+export type eventHandler = Map<TreeEvent, eHandler>
 
 export type initOptions = {
-  initialData?: {
-    tree?: tree,
+  initialData: {
+    tree: tree,
     activeTree?: activeTree,
   },
-  props: {
-    eventHandler?: eventHandler,
-    clipboardProvider?: Object,
-  },
+  props?: props,
 };
 
 

@@ -8,5 +8,6 @@
 [lints]
 
 [options]
+enums=true
 
 [strict]

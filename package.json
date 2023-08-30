@@ -14,15 +14,19 @@
   "license": "ISC",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "flow-remove-types src/ -d lib/",
+    "build": "babel src/ -d lib/",
     "prepublish": "npm run build",
     "flow": "flow"
   },
   "dependencies": {
-    "@domql/utils": "latest"
+    "@domql/utils": "latest",
+    "babel-plugin-transform-flow-enums": "^0.0.2",
+    "flow-enums-runtime": "^0.0.6"
   },
   "devDependencies": {
-    "flow-bin": "^0.215.1",
-    "flow-remove-types": "^2.215.1"
+    "@babel/cli": "^7.22.10",
+    "@babel/core": "^7.22.11",
+    "@babel/preset-flow": "^7.22.5",
+    "flow-bin": "^0.215.1"
   }
 }

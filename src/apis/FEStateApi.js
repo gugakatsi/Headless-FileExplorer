@@ -6,8 +6,13 @@
 // 3. Getters like grabPayload
 // 4.
 
-import type {itemStateMachine, itemInitialStates, treeItemStateMap} from "../../src/types/FEState";
-import type {basicTreeItem} from "../../src/types/FETree";
+import type {
+  machineCommand,
+  itemStateMachine,
+  itemInitialStates,
+  treeItemStateMap, TreeItemCommand
+} from "../../src/types/FEState";
+import type {basicTreeItem, treeItemSkeleton} from "../../src/types/FETree";
 
 import {
   FILE_C_STATE_ACTIVE,
@@ -30,52 +35,69 @@ import {
   INPUT_STATE_INVALID,
   INPUT_STATE_VALID
 } from "../data/TreeStateOptions";
+
 import {
   STANDART_FILE,
   STANDART_FOLDER
 } from "../data/TreeItemOptions";
+
 import {
   CFO_NEW_FILE,
   CFO_NEW_FOLDER
 } from "../data";
 
+import {DirItemCommand, InputItemCommand, ItemCommand} from "../../src/types/FEState";
+
 export default class FEStateApi {
   static FOLDER_STATES: itemStateMachine = {
-    commands: {
-      GO_FILE_IDLE: (item: basicTreeItem) => {
-        return {
-          ...item,
-          'fstate': FOLDER_STATE_IDLE,
+    commands: new Map([
+      [
+        DirItemCommand.GO_F_IDLE,
+        (item: basicTreeItem) => {
+          return {
+            ...item,
+            'fstate': FOLDER_STATE_IDLE,
+          }
         }
-      },
-      GO_FILE_RENAME: (item: basicTreeItem) => {
-        return {
-          ...item,
-          'fstate': FOLDER_STATE_RENAME,
+      ],
+      [
+        DirItemCommand.GO_F_RENAME,
+        (item: basicTreeItem) => {
+          return {
+            ...item,
+            'fstate': FOLDER_STATE_RENAME,
+          }
         }
-      },
-
-      GO_COMP_IDLE: (item: basicTreeItem) => {
-        return {
-          ...item,
-          'cstate': FOLDER_C_STATE_IDLE,
+      ],
+      [
+        DirItemCommand.GO_C_IDLE,
+        (item: basicTreeItem) => {
+          return {
+            ...item,
+            'fstate': FOLDER_C_STATE_IDLE,
+          }
         }
-      },
-      GO_COMP_EXPAND: (item: basicTreeItem) => {
-        return {
-          ...item,
-          'cstate': FOLDER_C_STATE_EXPANDED,
+      ],
+      [
+        DirItemCommand.GO_C_EXPAND,
+        (item: basicTreeItem) => {
+          return {
+            ...item,
+            'fstate': FOLDER_C_STATE_EXPANDED,
+          }
         }
-      },
-
-      GO_DELETED: (item: basicTreeItem) => {
-        return {
-          ...item,
-          'cstate': FOLDER_C_STATE_DELETED,
-          'fstate': FOLDER_STATE_DELETED,
+      ],
+      [
+        DirItemCommand.GO_FC_DELETED,
+        (item: basicTreeItem) => {
+          return {
+            ...item,
+            'cstate': FOLDER_STATE_DELETED,
+            'fstate': FOLDER_C_STATE_DELETED,
+          }
         }
-      }
-    },
+      ],
+    ]),
     initialState: {
       fstate: FOLDER_STATE_IDLE,
       cstate: FOLDER_C_STATE_IDLE,
@@ -90,41 +112,54 @@ export default class FEStateApi {
     },
   };
   static FILE_STATES: itemStateMachine = {
-    commands: {
-      GO_FILE_IDLE: (item: basicTreeItem) => {
-        return {
-          ...item,
-          'fstate': FILE_STATE_IDLE,
+    commands: new Map([
+      [
+        ItemCommand.GO_F_IDLE,
+        (item: basicTreeItem) => {
+          return {
+            ...item,
+            'fstate': FILE_STATE_IDLE,
+          }
         }
-      },
-      GO_FILE_RENAME: (item: basicTreeItem) => {
-        return {
-          ...item,
-          'fstate': FILE_STATE_RENAME,
+      ],
+      [
+        ItemCommand.GO_F_RENAME,
+        (item: basicTreeItem) => {
+          return {
+            ...item,
+            'fstate': FILE_STATE_RENAME,
+          }
         }
-      },
-
-      GO_COMP_IDLE: (item: basicTreeItem) => {
-        return {
-          ...item,
-          'cstate': FILE_C_STATE_IDLE,
+      ],
+      [
+        ItemCommand.GO_C_IDLE,
+        (item: basicTreeItem) => {
+          return {
+            ...item,
+            'fstate': FILE_C_STATE_IDLE,
+          }
         }
-      },
-      GO_COMP_ACTIVE: (item: basicTreeItem) => {
-        return {
-          ...item,
-          'cstate': FILE_C_STATE_ACTIVE,
+      ],
+      [
+        ItemCommand.GO_C_ACTIVE,
+        (item: basicTreeItem) => {
+          return {
+            ...item,
+            'fstate': FILE_C_STATE_ACTIVE,
+          }
         }
-      },
-
-      GO_DELETED: (item: basicTreeItem) => {
-        return {
-          ...item,
-          'cstate': FILE_C_STATE_DELETED,
-          'fstate': FILE_STATE_DELETED,
+      ],
+      [
+        ItemCommand.GO_FC_DELETED,
+        (item: basicTreeItem) => {
+          return {
+            ...item,
+            'cstate': FILE_STATE_DELETED,
+            'fstate': FILE_C_STATE_DELETED,
+          }
         }
-      },
-    },
+      ],
+    ]),
     initialState: {
       fstate: FILE_STATE_IDLE,
       cstate: FILE_C_STATE_IDLE,
@@ -139,54 +174,73 @@ export default class FEStateApi {
     },
   };
   static INPUT_STATES: itemStateMachine = {
-    commands: {
-      GO_FILE_IDLE: (item: basicTreeItem) => {
-        return {
-          ...item,
-          'fstate': INPUT_STATE_IDLE,
+    commands: new Map([
+      [
+        InputItemCommand.GO_F_IDLE,
+        (item: basicTreeItem) => {
+          return {
+            ...item,
+            'fstate': INPUT_STATE_IDLE,
+          }
         }
-      },
-      GO_FILE_VALID: (item: basicTreeItem) => {
-        return {
-          ...item,
-          'fstate': INPUT_STATE_VALID,
+      ],
+      [
+        InputItemCommand.GO_F_VALID,
+        (item: basicTreeItem) => {
+          return {
+            ...item,
+            'fstate': INPUT_STATE_VALID,
+          }
         }
-      },
-      GO_FILE_INVALID: (item: basicTreeItem) => {
-        return {
-          ...item,
-          'fstate': INPUT_STATE_INVALID,
+      ],
+      [
+        InputItemCommand.GO_F_INVALID,
+        (item: basicTreeItem) => {
+          return {
+            ...item,
+            'fstate': INPUT_STATE_INVALID,
+          }
         }
-      },
-
-      GO_COMP_IDLE: (item: basicTreeItem) => {
-        return {
-          ...item,
-          'cstate': INPUT_C_STATE_IDLE,
+      ],
+      [
+        InputItemCommand.GO_C_IDLE,
+        (item: basicTreeItem) => {
+          return {
+            ...item,
+            'cstate': INPUT_C_STATE_IDLE,
+          }
         }
-      },
-      GO_COMP_TYPING: (item: basicTreeItem) => {
-        return {
-          ...item,
-          'cstate': INPUT_C_STATE_TYPING,
+      ],
+      [
+        InputItemCommand.GO_C_TYPING,
+        (item: basicTreeItem) => {
+          return {
+            ...item,
+            'cstate': INPUT_C_STATE_TYPING,
+          }
         }
-      },
-
-      GO_IDLE: (item: basicTreeItem) => {
-        return {
-          ...item,
-          'cstate': INPUT_C_STATE_IDLE,
-          'fstate': INPUT_STATE_IDLE,
+      ],
+      [
+        InputItemCommand.GO_FC_IDLE,
+        (item: basicTreeItem) => {
+          return {
+            ...item,
+            'cstate': INPUT_C_STATE_IDLE,
+            'fstate': INPUT_STATE_IDLE,
+          }
         }
-      },
-      GO_HIDDEN: (item: basicTreeItem) => {
-        return {
-          ...item,
-          'cstate': INPUT_C_STATE_HIDDEN,
-          'fstate': INPUT_STATE_HIDDEN,
+      ],
+      [
+        InputItemCommand.GO_FC_HIDDEN,
+        (item: basicTreeItem) => {
+          return {
+            ...item,
+            'cstate': INPUT_C_STATE_HIDDEN,
+            'fstate': INPUT_STATE_HIDDEN,
+          }
         }
-      }
-    },
+      ],
+    ]),
     initialState: {
       fstate: INPUT_STATE_IDLE,
       cstate: INPUT_C_STATE_IDLE,
@@ -215,18 +269,23 @@ export default class FEStateApi {
     this.rootApi = rootApi;
   }
 
-  initState(item: basicTreeItem): itemInitialStates {
+  initState(item: treeItemSkeleton): itemInitialStates {
     if (!FEStateApi.treeItemMap[item.type]) {
       throw Error("Error no such type of tree item type")
     }
     return FEStateApi.treeItemMap[item.type].initialState;
   }
 
-  transition(item: basicTreeItem, command: string): basicTreeItem { // TODO command enum
+  transition(item: basicTreeItem, command: TreeItemCommand): basicTreeItem { // TODO command enum
     if (!item.fstate || !item.cstate) {
       throw Error("Error required states not avbl");
     }
-    const commandFn = FEStateApi.treeItemMap[item.type].commands[command];
+    const commandFn = FEStateApi.treeItemMap[item.type].commands.get(command);
+
+    if (!commandFn) {
+      throw Error('Error no required transition in <commands>');
+    }
+
     return commandFn(item);
   }
 

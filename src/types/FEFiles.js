@@ -6,6 +6,11 @@ import type { treeItemPath } from "./FETree";
 // type - create() --> opts { treeRootUpdate, newItemPathOverride }
 // type - paste() --> payload, options = { treeRootState }
 
+export enum InputValidationEvents {
+  TE_ITEM_CREATED,
+  TE_ITEM_RENAMED,
+}
+
 export type createTreeItem = string; // TODO enums ?
 
 // TODO maybe postOperationCallbacks ?

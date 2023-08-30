@@ -22,6 +22,22 @@ export type treeItemState = string;
 
 export type treeItemType = string;
 
+export type treeItemPayload = string;
+
+export type treeItemSkeleton = {
+  type: treeItemType,
+
+  itemPath?: treeItemPath,
+
+  cstate?: treeItemState,
+  fstate?: treeItemState,
+
+  title?: string,
+
+  payload?: treeItemPayload;
+  children?: tree, // FIXME
+};
+
 export type basicTreeItem = {
   id: treeItemId,
   itemPath: treeItemPath,
@@ -33,6 +49,7 @@ export type basicTreeItem = {
 
   title: string,
 
+  payload?: treeItemPayload;
   children?: tree, // FIXME
 }
 

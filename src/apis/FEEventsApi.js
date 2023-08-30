@@ -1,30 +1,38 @@
+// @flow
 import { deepClone } from "@domql/utils";
 
-import type {eventLogs, eventLog} from "../types/FEEvents";
+import type {event, eventData, eventLogs, eventLog, TreeEvent} from "../types/FEEvents";
+import type {RootApiInterface} from "../interfaces/RootApiInterface";
 
 export default class FEEventsApi {
+  rootApi: RootApiInterface;
   eventLog: eventLogs = [];
 
-  constructor(rootApi) {
+  constructor(rootApi: RootApiInterface) {
     this.rootApi = rootApi;
   }
 
-  triggerEvent(event: event, eventData: eventData) {
-    const { eventName } = event;
+  triggerEvent(ev: event, evData: eventData): void {
+    const { eventName } = ev;
 
-    if (!this.rootApi.eventHandler[eventName]) {
-      throw Error('FEEvents Error no such event ' + eventName)
+    if (!this.rootApi.injectedProps.eventHandler) {
+      throw Error('Missing eventHandler prop in ROOT');
     }
 
-    this.rootApi.eventHandler[eventName].default(
+    if (!this.rootApi.injectedProps.eventHandler.get(eventName)) {
+      throw Error('FEEvents Error no such event'); // FIXME maybe console.error ?
+    }
+
+    // $FlowIgnore
+    this.rootApi.injectedProps.eventHandler.get(eventName).default(
       {
         lastEventName: this.rootApi.eventsApi.getLastEvent(),
         tree: this.rootApi.treeApi.tree,
-        activeFileTree: this.rootApi.treeApi.activeTree,
-        ...event,
+        activeTree: this.rootApi.treeApi.activeTree,
+        ...ev,
       },
       {
-        ...eventData
+        ...evData
       }
     );
 
@@ -33,7 +41,7 @@ export default class FEEventsApi {
     );
   }
 
-  pushEvent(event: event) { // pushEventInHistoryStack
+  pushEvent(event: eventLog) { // pushEventInHistoryStack
     this.eventLog.push(event);
   }
 
@@ -41,7 +49,7 @@ export default class FEEventsApi {
     this.eventLog.pop();
   }
 
-  getLastEvent(): eventLog {
+  getLastEvent(): TreeEvent {
     const log = deepClone(this.eventLog);
     return log[log.length - 1];
   }

@@ -60,9 +60,9 @@ export default class FETreeApi {
     this.rootApi = rootApi;
   }
 
-  setFileTree(tree: tree) {
+  setTree(tree: tree) {
     this.tree = withItemPaths(tree, [], { generateIds: false });
-    this.updateFileTreeIdMap();
+    this.updateTreeIdMap();
 
     this.rootApi.eventsApi.triggerEvent(
       {
@@ -75,24 +75,24 @@ export default class FETreeApi {
     )
   }
 
-  updateFileTreeIdMap(tree: tree = this.tree) {
+  updateTreeIdMap(tree: tree = this.tree) {
     tree.forEach((item: basicTreeItem, i) => {
       this.treeIdMap[item.id] = item;
       if (item.children) {
-        this.updateFileTreeIdMap(item.children);
+        this.updateTreeIdMap(item.children);
       }
     })
   }
 
-  insertFileTreeIdMap(item: basicTreeItem) {
+  insertTreeIdMap(item: basicTreeItem) {
     this.treeIdMap[item.id] = item;
   }
 
-  removeFileTreeIdMap(item: basicTreeItem) {
+  removeTreeIdMap(item: basicTreeItem) {
     delete this.treeIdMap[item.id];
   }
 
-  updateActiveFileTree() {
+  updateActiveTree() {
     this.activeTree = this.collectActiveItems(this.tree);
 
     console.log('caftree', this.activeTree,'index tree', this.activeIndexTree);
@@ -149,7 +149,7 @@ export default class FETreeApi {
     }
   }
 
-  updateActiveFileIndexTreeItem(item: basicTreeItem, type: treeItemType, wentActive: boolean) {
+  updateActiveIndexTreeItem(item: basicTreeItem, type: treeItemType, wentActive: boolean) {
     if (wentActive) {
       this.activeIndexTree[type][item.id] = {
         globalActiveIndex: Object.keys(this.activeIndexTree[type]).length + 1,
@@ -189,7 +189,7 @@ export default class FETreeApi {
       itemToUpdate[vKey] = item[vKey];
     });
 
-    this.updateActiveFileTree();
+    this.updateActiveTree();
 
     // this.rootApi.eventsApi.triggerEvent(
     //   {
@@ -210,14 +210,14 @@ export default class FETreeApi {
     // Will this work ?
     const item = this.findItem(id);
     if (!item) {
-      this.removeFileTreeIdMap(item);
+      this.removeTreeIdMap(item);
       return;
     }
 
     // delete from tree
     deleteItemByPath(item.itemPath, this.tree);
     // remove from id map
-    this.removeFileTreeIdMap(item);
+    this.removeTreeIdMap(item);
 
     this.rootApi.eventsApi.triggerEvent(
       {
@@ -262,7 +262,7 @@ export default class FETreeApi {
     }
 
     // Because sorting let's array item lose refs
-    this.setFileTree(this.tree);
+    this.setTree(this.tree);
 
     this.rootApi.eventsApi.triggerEvent(
       {

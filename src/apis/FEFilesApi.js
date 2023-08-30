@@ -51,7 +51,8 @@ import type {
   treeItemPath
 } from "../types/FETree";
 import type {
-  createItemOptions, createTreeItem,
+  createItemOptions,
+  createTreeItem,
   operationCallbacks,
   pasteItemOptions,
   pasteItemPayload,
@@ -61,9 +62,13 @@ import type {
   event,
   eventData,
 } from "../types/FEEvents";
+import type {RootApiInterface} from "../interfaces/RootApiInterface";
+import {DirItemCommand, InputItemCommand, ItemCommand} from "../types/FEState";
+import type {TreeItemCommand} from "../types/FEState";
+import {TreeCopyEvents} from "../types/FEEvents";
 
 export default class FEFilesApi {
-  rootApi: Object // TODO intro flow interfaces ?
+  rootApi: RootApiInterface // TODO intro flow interfaces ?
 
   CALLBACKS: operationCallbacks = {
     'RENAME': {
@@ -72,18 +77,20 @@ export default class FEFilesApi {
 
         let itemToUpdate = this.rootApi.treeApi.findItem(id)
         itemToUpdate.title = item.title.length > 1 ? item.title : itemToUpdate.title; // clean this up
-        itemToUpdate = this.rootApi.stateApi.transition(itemToUpdate, 'GO_FILE_IDLE');
+
+        const command = item.type === STANDART_FOLDER ? DirItemCommand.GO_F_IDLE : ItemCommand.GO_F_IDLE;
+        itemToUpdate = this.rootApi.stateApi.transition(itemToUpdate, command);
         this.rootApi.treeApi.setItem(id, itemToUpdate);
 
         // Sort item
         this.rootApi.treeApi.sortItem(id);
 
-        this.rootApi.eventHandler[TE_ITEM_RENAMED].default(
+        this.rootApi.eventsApi.triggerEvent(
           {
             eventName: TE_ITEM_RENAMED,
             subEventName: item.type === STANDART_FOLDER ? TE_FOLDER_RENAMED : TE_FILE_RENAMED,
             tree: this.rootApi.treeApi.tree,
-            activeFileTree: this.rootApi.treeApi.activeTree,
+            activeTree: this.rootApi.treeApi.activeTree,
           },
           {
             // itemBefore: { ? }
@@ -125,12 +132,12 @@ export default class FEFilesApi {
         this.rootApi.treeApi.setItem(id, createdItem);
         this.rootApi.treeApi.sortItem(id);
 
-        this.rootApi.eventHandler[TE_ITEM_CREATED].default(
+        this.rootApi.eventsApi.triggerEvent(
           {
             eventName: TE_ITEM_CREATED,
             subEventName: item.type === STANDART_FOLDER ? TE_FOLDER_CREATED : TE_FILE_CREATED,
             tree: this.rootApi.treeApi.tree,
-            activeFileTree: this.rootApi.treeApi.activeTree,
+            activeTree: this.rootApi.treeApi.activeTree,
           },
           {
             // itemBefore: { ? }
@@ -144,35 +151,37 @@ export default class FEFilesApi {
     'PASTE': {},
   };
 
-  constructor(rootApi: Object) {
+  constructor(rootApi: RootApiInterface) {
     this.rootApi = rootApi;
   }
 
   // What id ?
-  toggleItem(id: treeItemId, options?: toggleItemOptions) {
+  toggleItem(id: treeItemId, options?: toggleItemOptions): void {
     // itemPath will look like: key1 - key2 - key3
     // 1. Find item
     // 2. Folder - expand File - make active
     // 3. Update tree
     const item = this.rootApi.treeApi.findItem(id);
 
-    console.log('FEITEM', item);
-
-    let command;
+    let command: TreeItemCommand;
     if (item.type === STANDART_FOLDER) {
-      command = item.cstate === FOLDER_C_STATE_EXPANDED ? 'GO_COMP_IDLE' : 'GO_COMP_EXPAND';
-      this.rootApi.treeApi.updateActiveFileIndexTreeItem(
+      command = item.cstate === FOLDER_C_STATE_EXPANDED ? DirItemCommand.GO_C_IDLE : DirItemCommand.GO_C_EXPAND;
+      this.rootApi.treeApi.updateActiveIndexTreeItem(
         item,
         'activeFolders',
-        command === "GO_COMP_EXPAND",
+        command === DirItemCommand.GO_C_EXPAND,
       );
     } else if (item.type === STANDART_FILE) {
-      command = item.cstate === FILE_C_STATE_ACTIVE ? 'GO_COMP_IDLE' : 'GO_COMP_ACTIVE';
-      this.rootApi.treeApi.updateActiveFileIndexTreeItem(
+      command = item.cstate === FILE_C_STATE_ACTIVE ? ItemCommand.GO_C_IDLE : ItemCommand.GO_C_ACTIVE;
+      this.rootApi.treeApi.updateActiveIndexTreeItem(
         item,
         'activeFiles',
-        command === "GO_COMP_ACTIVE",
+        command === ItemCommand.GO_C_ACTIVE,
       );
+    }
+
+    if (!command) {
+      throw Error('No toggle() command found for ' + item.type);
     }
 
     const updatedItem = this.rootApi.stateApi.transition(item, command);
@@ -186,6 +195,8 @@ export default class FEFilesApi {
       {
         eventName: TE_ITEM_TOGGLED,
         subEventName: item.type === STANDART_FOLDER ? TE_FOLDER_TOGGLED : TE_FILE_TOGGLED,
+        tree: this.rootApi.treeApi.tree,
+        activeTree: this.rootApi.treeApi.activeTree,
       },
       {
         itemCreated: updatedItem,
@@ -243,12 +254,14 @@ export default class FEFilesApi {
     }
 
     this.rootApi.treeApi.createItem(newItemPath, inputFieldItem);
-    this.rootApi.treeApi.insertFileTreeIdMap(inputFieldItem);
+    this.rootApi.treeApi.insertTreeIdMap(inputFieldItem);
 
     this.rootApi.eventsApi.triggerEvent(
       {
         eventName: TE_INPUT_CREATED,
         subEventName: createType === CFO_NEW_FOLDER ? TE_CFO_INPUT_CREATED : TE_CF_INPUT_CREATED,
+        tree: this.rootApi.treeApi.tree,
+        activeTree: this.rootApi.treeApi.activeTree,
       },
       {
         itemCreated: inputFieldItem,
@@ -268,15 +281,27 @@ export default class FEFilesApi {
 
     // this.rootApi.treeApi.deleteItem(itemPath); // maybe not ?
     let updatedItem = this.rootApi.treeApi.findItem(id);
-    updatedItem = this.rootApi.stateApi.transition(updatedItem, 'GO_DELETED');
+    const command = (): TreeItemCommand => {
+      switch(updatedItem.type) {
+        case STANDART_FILE:
+          return ItemCommand.GO_F_RENAME;
+        case STANDART_FOLDER:
+          return DirItemCommand.GO_F_RENAME;
+        default:
+          throw Error('Unable to find type' + updatedItem.type);
+      }
+    }
+    updatedItem = this.rootApi.stateApi.transition(updatedItem, command());
 
     this.rootApi.treeApi.setItem(id, updatedItem);
-    this.rootApi.treeApi.removeFileTreeIdMap(updatedItem);
+    this.rootApi.treeApi.removeTreeIdMap(updatedItem);
 
     this.rootApi.eventsApi.triggerEvent(
       {
         eventName: TE_ITEM_DELETED,
         subEventName: updatedItem.type === STANDART_FOLDER ? TE_FOLDER_DELETED : TE_FILE_DELETED,
+        tree: this.rootApi.treeApi.tree,
+        activeTree: this.rootApi.treeApi.activeTree,
       },
       {
         itemDeleted: updatedItem,
@@ -287,7 +312,8 @@ export default class FEFilesApi {
   rename(id: treeItemId) {
     let itemToUpdate = this.rootApi.treeApi.findItem(id);
 
-    let command = 'GO_FILE_RENAME';
+    // FIXME map for such kind of things to be flowy
+    let command = itemToUpdate.type === STANDART_FOLDER ? DirItemCommand.GO_F_IDLE : ItemCommand.GO_F_IDLE;
     itemToUpdate = this.rootApi.stateApi.transition(itemToUpdate, command);
 
     this.rootApi.treeApi.setItem(id, itemToUpdate);
@@ -297,6 +323,8 @@ export default class FEFilesApi {
       {
         eventName: TE_ITEM_CREATED,
         subEventName: TE_INPUT_RENAMED,
+        tree: this.rootApi.treeApi.tree,
+        activeTree: this.rootApi.treeApi.activeTree,
       },
       {
         itemToRename: itemToUpdate,
@@ -310,12 +338,14 @@ export default class FEFilesApi {
     // 5. Callback: sort Folder/Files
   }
 
-  async copy(id: treeItemId) {
+  copy(id: treeItemId): void {
     const callback = (item: basicTreeItem, eventData: eventData) => {
       this.rootApi.eventsApi.triggerEvent(
         {
-          eventName: TE_ITEM_COPIED,
-          subEventName: TE_FILE_COPIED,
+          eventName: TreeCopyEvents.TE_ITEM_COPIED,
+          subEventName: TreeCopyEvents.TE_FILE_COPIED,
+          tree: this.rootApi.treeApi.tree,
+          activeTree: this.rootApi.treeApi.activeTree,
         },
         {
           itemToCopy: item,
@@ -331,11 +361,16 @@ export default class FEFilesApi {
       return;
     }
 
-    this.rootApi.clipboardProvider.writeText(item.payload)
+    const clipboardProvider = this.rootApi.injectedProps;
+    if (clipboardProvider) {
+      throw Error('Unable to copy, no clipboardProvider provided');
+    }
+
+    clipboardProvider.writeText(item.payload)
       .then(() => {
         callback(item, { error: null });
       })
-      .catch((error) => {
+      .catch((error: any) => {
         callback(item, { error });
       })
 
@@ -344,7 +379,7 @@ export default class FEFilesApi {
     // 3. If callback provided do callback ( maybe alert )
   }
 
-  paste(id: treeItemId, payload: pasteItemPayload, options?: pasteItemOptions) {
+  paste(id: treeItemId, payload: pasteItemPayload, options?: pasteItemOptions): void {
     // 1. Find item
     // 2. Update item's payload in Tree
     // 3. Callback ( maybe updating code in separate codemirror )
@@ -353,6 +388,8 @@ export default class FEFilesApi {
         {
           eventName: payload ? TE_ITEM_PASTED : TE_ITEM_PASTED_WITHOUT_KEYBOARD,
           subEventName: payload ? TE_FILE_PASTED : TE_ITEM_PASTED_WITHOUT_KEYBOARD,
+          tree: this.rootApi.treeApi.tree,
+          activeTree: this.rootApi.treeApi.activeTree,
         },
         {
           itemToPaste: item,
@@ -373,15 +410,20 @@ export default class FEFilesApi {
       return;
     }
 
-    this.rootApi.clipboardProvider.readText()
-      .then((clipboardText) => {
+    const clipboardProvider = this.rootApi.injectedProps;
+    if (clipboardProvider) {
+      throw Error('Unable to paste, no clipboardProvider provided');
+    }
+
+    clipboardProvider.readText()
+      .then((clipboardText: string) => {
         item.payload = clipboardText;
         updatedPayload = clipboardText;
 
         this.rootApi.treeApi.setItem(id, item);
         callback(item, { error: null, text: clipboardText })
       })
-      .catch((error) => {
+      .catch((error: any) => {
         callback(item, { error })
       })
   }

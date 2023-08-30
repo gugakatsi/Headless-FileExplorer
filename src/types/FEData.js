@@ -12,6 +12,6 @@ export type treeItemBasicData = {
 }
 
 export type treeItemTypeDataMap = {
-  [key: string]:treeItemBasicData,
+  [key: string]: treeItemBasicData,
 }
 
