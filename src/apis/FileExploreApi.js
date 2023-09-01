@@ -20,7 +20,7 @@ import {
   TE_TREES_UPDATED
 } from "../data/TreeEvents";
 
-import { mergeObjects } from "../utils/FEObjUtils";
+import {mergeMaps, mergeObjects} from "../utils/FEObjUtils";
 import FEEventsApi from "./FEEventsApi";
 
 import type {defaultProps, initOptions, props, propsToMerge} from "../types/FEExplore";
@@ -205,7 +205,7 @@ class FileExploreApi {
   spreadProps(props: props) {
     Object.keys(props).forEach((propKey: string) => {
       if (FileExploreApi.propsToMerge.indexOf(propKey) !== -1) {
-        this.injectedProps[propKey] = mergeObjects(FileExploreApi.defaultProps[propKey], props[propKey]);
+        this.injectedProps[propKey] = mergeMaps(FileExploreApi.defaultProps[propKey], props[propKey]);
         return;
       }
       this.injectedProps[propKey] = props[propKey];
