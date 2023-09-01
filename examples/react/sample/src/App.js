@@ -21,7 +21,7 @@ import {
   TE_ITEM_PASTED_WITHOUT_KEYBOARD,
   TE_ITEM_RENAMED,
   TE_ITEM_TOGGLED,
-  TE_TREE_ITEM_DELETE,
+  TE_TREE_ITEM_DELETE, TE_TREE_ITEM_SORT,
   TE_TREE_UPDATED,
 
   withItemPaths
@@ -65,6 +65,7 @@ function App() {
     ]),
     FEUtils.MultiKeyMapValue(
       [
+        TE_TREE_ITEM_SORT,
         TE_ITEM_PASTED,
         TE_ITEM_CREATED,
         TE_INPUT_CREATED,
