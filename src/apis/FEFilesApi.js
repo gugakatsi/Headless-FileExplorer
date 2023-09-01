@@ -241,7 +241,7 @@ export default class FEFilesApi {
 
     this.rootApi.eventsApi.triggerEvent(
       {
-        eventName: TreeCreateEvents.TE_INPUT_CREATED,
+        eventName: TreeCreateEvents.TE_ITEM_CREATED,
         subEventName: createType === CFO_NEW_FOLDER ? TreeCreateEvents.TE_CFO_INPUT_CREATED : TreeCreateEvents.TE_CF_INPUT_CREATED,
         tree: this.rootApi.treeApi.tree,
         activeTree: this.rootApi.treeApi.activeTree,
@@ -267,9 +267,9 @@ export default class FEFilesApi {
     const command = (): TreeItemCommand => {
       switch(updatedItem.type) {
         case STANDART_FILE:
-          return ItemCommand.GO_F_RENAME;
+          return ItemCommand.GO_FC_DELETED;
         case STANDART_FOLDER:
-          return DirItemCommand.GO_F_RENAME;
+          return DirItemCommand.GO_FC_DELETED;
         default:
           throw Error('Unable to find type' + updatedItem.type);
       }
@@ -296,7 +296,7 @@ export default class FEFilesApi {
     let itemToUpdate = this.rootApi.treeApi.findItem(id);
 
     // FIXME map for such kind of things to be flowy
-    let command = itemToUpdate.type === STANDART_FOLDER ? DirItemCommand.GO_F_IDLE : ItemCommand.GO_F_IDLE;
+    let command = itemToUpdate.type === STANDART_FOLDER ? DirItemCommand.GO_F_RENAME : ItemCommand.GO_F_RENAME;
     itemToUpdate = this.rootApi.stateApi.transition(itemToUpdate, command);
 
     this.rootApi.treeApi.setItem(id, itemToUpdate);
@@ -344,8 +344,8 @@ export default class FEFilesApi {
       return;
     }
 
-    const clipboardProvider = this.rootApi.injectedProps;
-    if (clipboardProvider) {
+    const { clipboardProvider } = this.rootApi.injectedProps;
+    if (!clipboardProvider) {
       throw Error('Unable to copy, no clipboardProvider provided');
     }
 
@@ -393,8 +393,8 @@ export default class FEFilesApi {
       return;
     }
 
-    const clipboardProvider = this.rootApi.injectedProps;
-    if (clipboardProvider) {
+    const { clipboardProvider } = this.rootApi.injectedProps;
+    if (!clipboardProvider) {
       throw Error('Unable to paste, no clipboardProvider provided');
     }
 
