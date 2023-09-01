@@ -1,6 +1,6 @@
 {
   "name": "headless-fileexplorer",
-  "version": "1.0.13",
+  "version": "1.0.14",
   "description": "Headless file-explorer module for front-end",
   "main": "lib/index.js",
   "keywords": [

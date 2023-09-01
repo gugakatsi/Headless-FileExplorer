@@ -76,10 +76,10 @@ function App() {
       ],
       {
         default: (event, eventData) => {
-          const { tree, activeFileTree } = event;
+          const { tree, activeTree } = event;
 
           setFeTree(withItemPaths(tree, [], { generateIds: false }));
-          setActiveFeTree(activeFileTree);
+          setActiveFeTree(activeTree);
 
           onFeTreeUpdate(event, eventData);
         }
@@ -157,8 +157,8 @@ function App() {
   ))
 
   const updateNavigationState = (event, eventData) => {
-    const { tree, activeFileTree } = event;
-    setNavigationFiles(activeFileTree.activeFiles)
+    const { tree, activeTree } = event;
+    setNavigationFiles(activeTree.activeItems)
   }
 
   const onFeTreeUpdate = (event, eventData) => {

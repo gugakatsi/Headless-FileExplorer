@@ -78,7 +78,7 @@ export default class FEStateApi {
         (item: basicTreeItem) => {
           return {
             ...item,
-            'fstate': FOLDER_C_STATE_IDLE,
+            'cstate': FOLDER_C_STATE_IDLE,
           }
         }
       ],
@@ -87,7 +87,7 @@ export default class FEStateApi {
         (item: basicTreeItem) => {
           return {
             ...item,
-            'fstate': FOLDER_C_STATE_EXPANDED,
+            'cstate': FOLDER_C_STATE_EXPANDED,
           }
         }
       ],
@@ -96,8 +96,8 @@ export default class FEStateApi {
         (item: basicTreeItem) => {
           return {
             ...item,
-            'cstate': FOLDER_STATE_DELETED,
-            'fstate': FOLDER_C_STATE_DELETED,
+            'cstate': FOLDER_C_STATE_DELETED,
+            'fstate': FOLDER_STATE_DELETED,
           }
         }
       ],
@@ -140,7 +140,7 @@ export default class FEStateApi {
         (item: basicTreeItem) => {
           return {
             ...item,
-            'fstate': FILE_C_STATE_IDLE,
+            'cstate': FILE_C_STATE_IDLE,
           }
         }
       ],
@@ -149,7 +149,7 @@ export default class FEStateApi {
         (item: basicTreeItem) => {
           return {
             ...item,
-            'fstate': FILE_C_STATE_ACTIVE,
+            'cstate': FILE_C_STATE_ACTIVE,
           }
         }
       ],
@@ -158,8 +158,8 @@ export default class FEStateApi {
         (item: basicTreeItem) => {
           return {
             ...item,
-            'cstate': FILE_STATE_DELETED,
-            'fstate': FILE_C_STATE_DELETED,
+            'cstate': FILE_C_STATE_DELETED,
+            'fstate': FILE_STATE_DELETED,
           }
         }
       ],
