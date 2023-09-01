@@ -1,3 +1,5 @@
+// @flow
+
 /* File file and component states */
 export const FILE_STATE_RENAME = 'FS_RENAME';
 export const FILE_STATE_DELETE = 'FS_DELETE';

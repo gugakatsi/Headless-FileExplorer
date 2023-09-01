@@ -20,13 +20,13 @@
   },
   "dependencies": {
     "@domql/utils": "latest",
-    "babel-plugin-transform-flow-enums": "^0.0.2",
-    "flow-enums-runtime": "^0.0.6"
+    "babel-plugin-transform-flow-enums": "latest",
+    "flow-enums-runtime": "latest"
   },
   "devDependencies": {
-    "@babel/cli": "^7.22.10",
-    "@babel/core": "^7.22.11",
-    "@babel/preset-flow": "^7.22.5",
-    "flow-bin": "^0.215.1"
+    "@babel/cli": "latest",
+    "@babel/core": "latest",
+    "@babel/preset-flow": "latest",
+    "flow-bin": "latest"
   }
 }

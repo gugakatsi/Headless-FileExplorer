@@ -11,8 +11,8 @@ import type {
   itemStateMachine,
   itemInitialStates,
   treeItemStateMap, TreeItemCommand
-} from "../../src/types/FEState";
-import type {basicTreeItem, treeItemSkeleton} from "../../src/types/FETree";
+} from "../types/FEState";
+import type {basicTreeItem, treeItemSkeleton} from "../types/FETree";
 
 import {
   FILE_C_STATE_ACTIVE,
@@ -47,8 +47,11 @@ import {
 } from "../data";
 
 import {DirItemCommand, InputItemCommand, ItemCommand} from "../../src/types/FEState";
+import type {RootApiInterface} from "../interfaces/RootApiInterface";
 
 export default class FEStateApi {
+  rootApi: RootApiInterface;
+
   static FOLDER_STATES: itemStateMachine = {
     commands: new Map([
       [
@@ -264,8 +267,7 @@ export default class FEStateApi {
     [CFO_NEW_FOLDER]: FEStateApi.INPUT_STATES,
   }
 
-  constructor(rootApi: Object) {
-    // $FlowIgnore
+  constructor(rootApi: RootApiInterface) {
     this.rootApi = rootApi;
   }
 

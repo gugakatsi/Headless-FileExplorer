@@ -1,3 +1,5 @@
+// @flow
+
 import { TREEI_MODE_READ_ONLY, TREEI_MODE_READ_WRITE } from "./TreeItemOptions";
 
 export const EFO_RENAME = 'RENAME_FILE';
@@ -5,7 +7,7 @@ export const EFO_DELETE = 'DELETE_FILE';
 export const EFO_COPY = 'COPY_FILE';
 export const EFO_PASTE = 'PASTE_IN_FILE';
 
-export const EditFileOptions = {
+export const EditFileOptions: Object = {
   'modes': {
     [TREEI_MODE_READ_WRITE]: [
       {
@@ -49,7 +51,7 @@ export const EditFileOptions = {
   },
 }
 
-export const EditFolderOptions = {
+export const EditFolderOptions: Object = {
   'modes': {
     [TREEI_MODE_READ_WRITE]: [
       {

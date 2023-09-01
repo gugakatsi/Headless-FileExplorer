@@ -40,7 +40,6 @@ import {
   TreeRenameEvents,
   TreeToggleEvents
 } from "../types/FEEvents";
-import {File} from "@babel/core";
 
 class FileExploreApi {
   stateApi: FEStateApiInterface;

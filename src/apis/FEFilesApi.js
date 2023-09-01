@@ -18,30 +18,6 @@ import {
   INPUT_STATE_IDLE
 } from "../data";
 
-import {
-  TE_CF_INPUT_CREATED,
-  TE_CFO_INPUT_CREATED,
-  TE_FILE_COPIED,
-  TE_FILE_CREATED,
-  TE_FILE_DELETED,
-  TE_FILE_PASTED,
-  TE_FILE_RENAMED,
-  TE_FILE_TOGGLED,
-  TE_FOLDER_CREATED,
-  TE_FOLDER_DELETED,
-  TE_FOLDER_RENAMED,
-  TE_FOLDER_TOGGLED,
-  TE_INPUT_CREATED,
-  TE_INPUT_RENAMED,
-  TE_ITEM_COPIED,
-  TE_ITEM_CREATED,
-  TE_ITEM_DELETED,
-  TE_ITEM_PASTED,
-  TE_ITEM_PASTED_WITHOUT_KEYBOARD,
-  TE_ITEM_RENAMED,
-  TE_ITEM_TOGGLED
-} from "../data";
-
 import FEDataApi from "./FEDataApi";
 import { deepClone } from "@domql/utils";
 
@@ -65,7 +41,14 @@ import type {
 import type {RootApiInterface} from "../interfaces/RootApiInterface";
 import {DirItemCommand, InputItemCommand, ItemCommand} from "../types/FEState";
 import type {TreeItemCommand} from "../types/FEState";
-import {TreeCopyEvents} from "../types/FEEvents";
+import {
+  TreeCopyEvents,
+  TreeCreateEvents, TreeDeleteEvents,
+  TreeEvents,
+  TreePasteEvent,
+  TreeRenameEvents,
+  TreeToggleEvents
+} from "../types/FEEvents";
 
 export default class FEFilesApi {
   rootApi: RootApiInterface // TODO intro flow interfaces ?
@@ -87,8 +70,8 @@ export default class FEFilesApi {
 
         this.rootApi.eventsApi.triggerEvent(
           {
-            eventName: TE_ITEM_RENAMED,
-            subEventName: item.type === STANDART_FOLDER ? TE_FOLDER_RENAMED : TE_FILE_RENAMED,
+            eventName: TreeRenameEvents.TE_ITEM_RENAMED,
+            subEventName: item.type === STANDART_FOLDER ? TreeRenameEvents.TE_FOLDER_RENAMED : TreeRenameEvents.TE_FILE_RENAMED,
             tree: this.rootApi.treeApi.tree,
             activeTree: this.rootApi.treeApi.activeTree,
           },
@@ -134,8 +117,8 @@ export default class FEFilesApi {
 
         this.rootApi.eventsApi.triggerEvent(
           {
-            eventName: TE_ITEM_CREATED,
-            subEventName: item.type === STANDART_FOLDER ? TE_FOLDER_CREATED : TE_FILE_CREATED,
+            eventName: TreeCreateEvents.TE_ITEM_CREATED,
+            subEventName: item.type === STANDART_FOLDER ? TreeCreateEvents.TE_FOLDER_CREATED : TreeCreateEvents.TE_FILE_CREATED,
             tree: this.rootApi.treeApi.tree,
             activeTree: this.rootApi.treeApi.activeTree,
           },
@@ -193,8 +176,8 @@ export default class FEFilesApi {
 
     this.rootApi.eventsApi.triggerEvent(
       {
-        eventName: TE_ITEM_TOGGLED,
-        subEventName: item.type === STANDART_FOLDER ? TE_FOLDER_TOGGLED : TE_FILE_TOGGLED,
+        eventName: TreeToggleEvents.TE_ITEM_TOGGLED,
+        subEventName: item.type === STANDART_FOLDER ? TreeToggleEvents.TE_FOLDER_TOGGLED : TreeToggleEvents.TE_FILE_TOGGLED,
         tree: this.rootApi.treeApi.tree,
         activeTree: this.rootApi.treeApi.activeTree,
       },
@@ -258,8 +241,8 @@ export default class FEFilesApi {
 
     this.rootApi.eventsApi.triggerEvent(
       {
-        eventName: TE_INPUT_CREATED,
-        subEventName: createType === CFO_NEW_FOLDER ? TE_CFO_INPUT_CREATED : TE_CF_INPUT_CREATED,
+        eventName: TreeCreateEvents.TE_INPUT_CREATED,
+        subEventName: createType === CFO_NEW_FOLDER ? TreeCreateEvents.TE_CFO_INPUT_CREATED : TreeCreateEvents.TE_CF_INPUT_CREATED,
         tree: this.rootApi.treeApi.tree,
         activeTree: this.rootApi.treeApi.activeTree,
       },
@@ -298,8 +281,8 @@ export default class FEFilesApi {
 
     this.rootApi.eventsApi.triggerEvent(
       {
-        eventName: TE_ITEM_DELETED,
-        subEventName: updatedItem.type === STANDART_FOLDER ? TE_FOLDER_DELETED : TE_FILE_DELETED,
+        eventName: TreeDeleteEvents.TE_ITEM_DELETED,
+        subEventName: updatedItem.type === STANDART_FOLDER ? TreeDeleteEvents.TE_FOLDER_DELETED : TreeDeleteEvents.TE_FILE_DELETED,
         tree: this.rootApi.treeApi.tree,
         activeTree: this.rootApi.treeApi.activeTree,
       },
@@ -321,8 +304,8 @@ export default class FEFilesApi {
     //
     this.rootApi.eventsApi.triggerEvent(
       {
-        eventName: TE_ITEM_CREATED,
-        subEventName: TE_INPUT_RENAMED,
+        eventName: TreeRenameEvents.TE_ITEM_RENAMED,
+        subEventName: TreeRenameEvents.TE_INPUT_RENAMED, // FIXME
         tree: this.rootApi.treeApi.tree,
         activeTree: this.rootApi.treeApi.activeTree,
       },
@@ -386,8 +369,8 @@ export default class FEFilesApi {
     const callback = (item: basicTreeItem, eventData: eventData) => {
       this.rootApi.eventsApi.triggerEvent(
         {
-          eventName: payload ? TE_ITEM_PASTED : TE_ITEM_PASTED_WITHOUT_KEYBOARD,
-          subEventName: payload ? TE_FILE_PASTED : TE_ITEM_PASTED_WITHOUT_KEYBOARD,
+          eventName: TreePasteEvent.TE_ITEM_PASTED,
+          subEventName: payload ? TreePasteEvent.TE_ITEM_PASTED : TreePasteEvent.TE_ITEM_PASTED_WITHOUT_KEYBOARD,
           tree: this.rootApi.treeApi.tree,
           activeTree: this.rootApi.treeApi.activeTree,
         },

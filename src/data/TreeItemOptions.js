@@ -1,3 +1,5 @@
+// @flow
+
 // ITEM MODES
 export const TREEI_MODE_READ_ONLY = 'TREEI_READ_ONLY'; // Can't rename, change content, delete
 export const TREEI_MODE_READ_WRITE = 'TREEI_READ_WRITE';

@@ -1,5 +1,6 @@
 // @flow
-import type { tree, activeTree, activeIndexTree } from './FETree'
+import type { tree, activeTree } from './FETree'
+import {TE_ITEM_TOGGLED} from "../data";
 
 export type TreeEvent =
     TreeEvents |
@@ -73,4 +74,3 @@ export type event = {
   tree: tree,
   activeTree: activeTree,
 }
-

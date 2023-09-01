@@ -3,12 +3,12 @@
 import {
   STANDART_FILE,
   STANDART_FOLDER
-} from "../data/TreeItemOptions";
+} from "../data";
 import {
   FILE_C_STATE_ACTIVE,
   FOLDER_C_STATE_EXPANDED,
   INPUT_C_STATE_LOCKED
-} from "../data/TreeStateOptions";
+} from "../data";
 
 import {
   deleteItemByPath,
@@ -19,11 +19,11 @@ import {
 import {
   TE_TREE_ITEM_DELETE,
   TE_TREE_UPDATED
-} from "../data/TreeEvents";
+} from "../data";
 import {
   generateId,
   withItemPaths
-} from "../data/WithItemPaths";
+} from "../data";
 
 import type {
   activeIndexTree,
@@ -36,9 +36,11 @@ import type {
   treeItemPath,
   treeItemType
 } from "../types/FETree";
+import type {RootApiInterface} from "../interfaces/RootApiInterface";
+import {TreeEvents} from "../types/FEEvents";
 
 export default class FETreeApi {
-  rootApi: Object
+  rootApi: RootApiInterface
 
   tree: tree = []
   treeIdMap: treeIdMap = {} // Get's updated on: setFileTree, itemCreate, itemDelete
@@ -66,7 +68,10 @@ export default class FETreeApi {
 
     this.rootApi.eventsApi.triggerEvent(
       {
-        eventName: TE_TREE_UPDATED,
+        eventName: TreeEvents.TE_TREE_UPDATED,
+        subEventName: TreeEvents.TE_TREE_UPDATED,
+        tree: this.tree,
+        activeTree: this.activeTree,
       },
       {
         tree,
@@ -94,8 +99,6 @@ export default class FETreeApi {
 
   updateActiveTree() {
     this.activeTree = this.collectActiveItems(this.tree);
-
-    console.log('caftree', this.activeTree,'index tree', this.activeIndexTree);
 
     this.activeTree.activeItems = this.activeTree.activeItems.sort((a, b) => {
       if (
@@ -169,7 +172,6 @@ export default class FETreeApi {
 
   // FIXME: probably deepclone pretty slow +
   findItem(id: treeItemId): basicTreeItem {
-    console.log('id map', this.treeIdMap);
     return this.treeIdMap[id];
   }
 
@@ -221,7 +223,10 @@ export default class FETreeApi {
 
     this.rootApi.eventsApi.triggerEvent(
       {
-        eventName: TE_TREE_ITEM_DELETE,
+        eventName: TreeEvents.TE_TREE_ITEM_DELETE,
+        subEventName: TreeEvents.TE_TREE_ITEM_DELETE,
+        tree: this.tree,
+        activeTree: this.activeTree,
       },
       {
         itemPath: item.itemPath,
@@ -264,10 +269,13 @@ export default class FETreeApi {
     // Because sorting let's array item lose refs
     this.setTree(this.tree);
 
+    // FIXME
     this.rootApi.eventsApi.triggerEvent(
       {
-        eventName: 'FORCE_UPDATE_TREE',
+        eventName: TreeEvents.TE_TREE_FORCE_UPDATED,
+        subEventName: TreeEvents.TE_TREE_FORCE_UPDATED,
         tree: this.tree,
+        activeTree: this.activeTree,
       },
       {
         itemPath: item.itemPath,

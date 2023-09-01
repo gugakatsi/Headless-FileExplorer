@@ -1,3 +1,5 @@
+// @flow
+
 export * from './CreateFileOptions'
 export * from './EditFileOptions'
 export * from './TreeStateOptions'

@@ -14,8 +14,11 @@ import { mergeObjects } from "../utils/FEObjUtils";
 
 import type {treeItemBasicData, treeItemTypeDataMap} from "../types/FEData";
 import type {treeItemType} from "../types/FETree";
+import type {RootApiInterface} from "../interfaces/RootApiInterface";
 
 export default class FEDataApi {
+  rootApi: RootApiInterface;
+
   static INPUT_SLOT_DATA: treeItemBasicData = {
     type: 'INPUT_SLOT',
     title: '...',
@@ -46,8 +49,7 @@ export default class FEDataApi {
     [STANDART_FILE]: FEDataApi.STANDART_FILE_DATA,
   };
 
-  constructor(rootApi: Object) {
-    // $FlowIgnore
+  constructor(rootApi: RootApiInterface) {
     this.rootApi = rootApi;
   }
 
