@@ -1,6 +1,6 @@
 {
   "name": "headless-fileexplorer",
-  "version": "1.0.16",
+  "version": "1.0.18",
   "description": "Headless file-explorer module for front-end",
   "main": "lib/index.js",
   "keywords": [
@@ -16,7 +16,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "babel src/ -d lib/",
     "prepublish": "npm run build",
-    "publish": "npm run prepublish && npm publish",
+    "publish": "npm version patch && npm run prepublish && npm publish",
     "flow": "flow"
   },
   "dependencies": {

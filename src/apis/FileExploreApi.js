@@ -206,6 +206,7 @@ class FileExploreApi {
     Object.keys(props).forEach((propKey: string) => {
       if (FileExploreApi.propsToMerge.indexOf(propKey) !== -1) {
         this.injectedProps[propKey] = mergeObjects(FileExploreApi.defaultProps[propKey], props[propKey]);
+        return;
       }
       this.injectedProps[propKey] = props[propKey];
     });
