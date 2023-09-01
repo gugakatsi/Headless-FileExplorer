@@ -67,10 +67,15 @@ export type eventLogs = Array<eventLog>;
 
 export type eventData = Object;
 
-export type event = {
-  lastEventName?: TreeEvent,
+export type basicEvent = {
   eventName: TreeEvent,
   subEventName: TreeEvent,
+}
+
+export type event = {
+  eventName: TreeEvent,
+  subEventName: TreeEvent,
+  lastEventName?: TreeEvent,
   tree: tree,
   activeTree: activeTree,
-}
+};

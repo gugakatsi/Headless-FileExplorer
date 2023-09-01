@@ -69,8 +69,6 @@ export default class FETreeApi {
       {
         eventName: TreeEvents.TE_TREE_UPDATED,
         subEventName: TreeEvents.TE_TREE_UPDATED,
-        tree: this.tree,
-        activeTree: this.activeTree,
       },
       {
         tree,
@@ -224,8 +222,6 @@ export default class FETreeApi {
       {
         eventName: TreeEvents.TE_TREE_ITEM_DELETE,
         subEventName: TreeEvents.TE_TREE_ITEM_DELETE,
-        tree: this.tree,
-        activeTree: this.activeTree,
       },
       {
         itemPath: item.itemPath,
@@ -265,7 +261,7 @@ export default class FETreeApi {
       this.setItem(parentItem.id, parentItem);
     }
 
-    // Because sorting let's array item lose refs FIXMe add option forceupdated?
+    // Because sorting let's array item lose refs FIXME add option forceupdated?
     this.setTree(this.tree);
 
     // FIXME
@@ -273,8 +269,6 @@ export default class FETreeApi {
       {
         eventName: TreeEvents.TE_TREE_ITEM_SORT,
         subEventName: TreeEvents.TE_TREE_ITEM_SORT,
-        tree: this.tree,
-        activeTree: this.activeTree,
       },
       {
         itemPath: item.itemPath,

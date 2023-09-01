@@ -1,7 +1,7 @@
 // @flow
 import { deepClone } from "@domql/utils";
 
-import type {event, eventData, eventLogs, eventLog, TreeEvent} from "../types/FEEvents";
+import type {event, eventData, eventLogs, eventLog, TreeEvent, basicEvent} from "../types/FEEvents";
 import type {RootApiInterface} from "../interfaces/RootApiInterface";
 
 export default class FEEventsApi {
@@ -12,7 +12,7 @@ export default class FEEventsApi {
     this.rootApi = rootApi;
   }
 
-  triggerEvent(ev: event, evData: eventData): void {
+  triggerEvent(ev: basicEvent | event, evData: eventData): void {
     const { eventName } = ev;
 
     if (!this.rootApi.injectedProps.eventHandler) {

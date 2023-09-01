@@ -1,6 +1,7 @@
 // @flow
 
 import type {
+  basicEvent,
   event,
   eventData,
   eventLog,
@@ -12,7 +13,7 @@ export interface FEEventsApiInterface {
   rootApi: RootApiInterface;
   eventLog: eventLogs;
 
-  triggerEvent(ev: event, evData: eventData): void;
+  triggerEvent(ev: basicEvent | event, evData: eventData): void;
 
   pushEvent(event: eventLog): void;
 
