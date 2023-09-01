@@ -11,6 +11,24 @@ export const MultiKeyValue = (
   return obj;
 };
 
+export const MultiKeyMapValue = (keys, value) => {
+  const map = new Map([]);
+  keys.forEach((key, i) => {
+    map.set(key, value);
+  });
+  return map;
+}
+
+export const mergeMaps = (map1, map2) => {
+  const mergedMap = new Map(map1); // Create a copy of map1
+
+  for (const [key, value] of map2) {
+    mergedMap.set(key, value); // Add key-value pairs from map2 to the mergedMap
+  }
+
+  return mergedMap;
+}
+
 export const mergeObjects = (obj1, obj2) => {
   if (!obj2) return obj1;
 

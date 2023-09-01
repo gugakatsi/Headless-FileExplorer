@@ -57,8 +57,7 @@ export default class FETreeApi {
     activeItems: {}
   };
 
-  constructor(rootApi: Object) {
-    // $FlowIgnore
+  constructor(rootApi: RootApiInterface) {
     this.rootApi = rootApi;
   }
 

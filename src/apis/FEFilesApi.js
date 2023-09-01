@@ -151,14 +151,14 @@ export default class FEFilesApi {
       command = item.cstate === FOLDER_C_STATE_EXPANDED ? DirItemCommand.GO_C_IDLE : DirItemCommand.GO_C_EXPAND;
       this.rootApi.treeApi.updateActiveIndexTreeItem(
         item,
-        'activeFolders',
+        'activeDirItems', // TODO
         command === DirItemCommand.GO_C_EXPAND,
       );
     } else if (item.type === STANDART_FILE) {
       command = item.cstate === FILE_C_STATE_ACTIVE ? ItemCommand.GO_C_IDLE : ItemCommand.GO_C_ACTIVE;
       this.rootApi.treeApi.updateActiveIndexTreeItem(
         item,
-        'activeFiles',
+        'activeItems', // TODO
         command === ItemCommand.GO_C_ACTIVE,
       );
     }

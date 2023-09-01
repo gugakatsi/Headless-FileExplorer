@@ -10,9 +10,10 @@ import type {
   machineCommand,
   itemStateMachine,
   itemInitialStates,
-  treeItemStateMap, TreeItemCommand
-} from "../types/FEState";
-import type {basicTreeItem, treeItemSkeleton} from "../types/FETree";
+  treeItemStateMap,
+  TreeItemCommand
+} from "../types";
+import type {basicTreeItem, treeItemSkeleton} from "../types";
 
 import {
   FILE_C_STATE_ACTIVE,
@@ -46,7 +47,7 @@ import {
   CFO_NEW_FOLDER
 } from "../data";
 
-import {DirItemCommand, InputItemCommand, ItemCommand} from "../../src/types/FEState";
+import {DirItemCommand, InputItemCommand, ItemCommand} from "../types";
 import type {RootApiInterface} from "../interfaces/RootApiInterface";
 
 export default class FEStateApi {

@@ -5,7 +5,7 @@ import {Box, Button, ButtonGroup, useToast} from '@chakra-ui/react'
 import { FETree } from "./components/FE/FETree";
 import { FileNavigation } from "./components/StandartNavigation/FileNavigation";
 
-import FileExploreApi from "headless-fileexplorer/apis/FileExploreApi";
+import FileExploreApi from "headless-fileexplorer/lib/apis/FileExploreApi";
 import {
   FILE_C_STATE_IDLE,
   FILE_STATE_IDLE,
@@ -34,28 +34,36 @@ function App() {
 
   const toast = useToast();
 
-  const feEventHandler = {
-    [TE_TREE_UPDATED]: {
-      default: (event, eventData) => {
-        const { tree, activeFileTree } = event;
-        console.log('Tree', tree);
-        // setFeTree(tree);
-        // setActiveFeTree(activeFileTree);
-        // if (onTreeUpdate) onTreeUpdate(event, eventData);
-      }
-    },
-    [TE_ITEM_COPIED]: {
-      default: () => {
-        toast({
-          title: 'Copied',
-          description: "Content <type> copied to your clipboard",
-          status: 'success',
-          duration: 900,
-          isClosable: true,
-        })
-      },
-    },
-    ...FEUtils.MultiKeyValue(
+  const feEventHandler = FEUtils.mergeMaps(
+    new Map([
+      [
+        TE_TREE_UPDATED,
+        {
+          default: (event, eventData) => {
+            const { tree, activeTree } = event;
+            console.log('Tree', tree, 'activeTree', activeTree);
+            // setFeTree(tree);
+            // setActiveFeTree(activeFileTree);
+            // if (onTreeUpdate) onTreeUpdate(event, eventData);
+          }
+        }
+      ],
+      [
+        TE_ITEM_COPIED,
+        {
+          default: () => {
+            toast({
+              title: 'Copied',
+              description: "Content <type> copied to your clipboard",
+              status: 'success',
+              duration: 900,
+              isClosable: true,
+            })
+          },
+        }
+      ]
+    ]),
+    FEUtils.MultiKeyMapValue(
       [
         TE_ITEM_PASTED,
         TE_ITEM_CREATED,
@@ -76,8 +84,8 @@ function App() {
           onFeTreeUpdate(event, eventData);
         }
       },
-    )
-  };
+    ),
+  )
 
   const [feTree, setFeTree] = useState(withItemPaths([
     {
@@ -136,11 +144,10 @@ function App() {
   const [activeFeTree, setActiveFeTree] = useState({ activeFiles: [], activeFolders: [] });
 
   const feApi = useState(new FileExploreApi(
-    {},
     {
       initialData: {
-        fileTree: feTree,
-        activeFileTree: activeFeTree || { activeFiles: [], activeFolders: [] },
+        tree: feTree,
+        activeTree: activeFeTree || { activeFiles: [], activeFolders: [] },
       },
       props: {
         clipboardProvider: navigator.clipboard,

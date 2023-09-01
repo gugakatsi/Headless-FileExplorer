@@ -29,7 +29,7 @@ import {
 
 import { FEUtils } from 'headless-fileexplorer'
 
-import FileExploreApi from "headless-fileexplorer/apis/FileExploreApi";
+import FileExploreApi from "headless-fileexplorer/lib/apis/FileExploreApi";
 
 import { FEFolder } from "./FEFolder";
 import { FEFile } from "./FEFile";
