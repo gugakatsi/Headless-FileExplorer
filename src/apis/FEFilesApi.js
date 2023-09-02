@@ -233,6 +233,8 @@ export default class FEFilesApi {
     this.rootApi.treeApi.createItem(newItemPath, inputFieldItem);
     this.rootApi.treeApi.insertTreeIdMap(inputFieldItem);
 
+    this.rootApi.treeApi.setTree(this.rootApi.treeApi.tree);
+
     this.rootApi.eventsApi.triggerEvent(
       {
         eventName: TreeCreateEvents.TE_ITEM_CREATED,

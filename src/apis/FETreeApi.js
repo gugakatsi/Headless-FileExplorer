@@ -206,7 +206,7 @@ export default class FETreeApi {
   }
 
   deleteItem(id: treeItemId) {
-    // Will this work ?
+    // Will this work ? FIXME
     const item = this.findItem(id);
     if (!item) {
       this.removeTreeIdMap(item);
