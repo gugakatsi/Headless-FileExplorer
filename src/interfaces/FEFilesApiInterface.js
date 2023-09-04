@@ -19,7 +19,7 @@ export interface FEFilesApiInterface {
 
   toggleItem(id: treeItemId, options?: toggleItemOptions): void;
 
-  // TODO ItemTypes -> createItemTypes 
+  // TODO ItemTypes -> createItemTypes
   create(createType: ItemTypes, id: treeItemId, opts?: createItemOptions): void;
 
   delete(id: treeItemId): void;

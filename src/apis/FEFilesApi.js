@@ -50,7 +50,6 @@ import {
   TreeToggleEvents
 } from "../types/FEEvents";
 import {ItemTypes} from "../types/FEFiles";
-import {File} from "@babel/core";
 import {ActiveTreeComponents} from "../types/FETree";
 
 export default class FEFilesApi {
