@@ -2,7 +2,7 @@
 import { TREEI_MODE_READ_ONLY, TREEI_MODE_READ_WRITE } from "./TreeItemOptions";
 
 export const CFO_NEW_FILE = 'CFO_NEW_FILE';
-export const CFO_NEW_FOLDER = 'CFO_NEW_FILE';
+export const CFO_NEW_FOLDER = 'CFO_NEW_FOLDER';
 
 export const CreateFileOptions: Object = {
   'modes': {

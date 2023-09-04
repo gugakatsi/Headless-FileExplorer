@@ -34,7 +34,7 @@ import type {
   treeIdMap,
   treeItemId,
   treeItemPath,
-  treeItemType, treeItemSkeleton
+  treeItemType, treeItemSkeleton, activeIndexTreeItems
 } from "../types/FETree";
 import type {RootApiInterface} from "../interfaces/RootApiInterface";
 import {TreeEvents} from "../types/FEEvents";
@@ -51,7 +51,16 @@ export default class FETreeApi {
   // Update on each tree change - Linear function which filters/remarks active items
   // - Optimized function XYZ
   activeTree: activeTree = new Map([]);
-  activeIndexTree: activeIndexTree = new Map([]);
+  activeIndexTree: activeIndexTree = new Map([
+    [
+      ActiveTreeComponents.ActiveDirItems,
+      {}
+    ],
+    [
+      ActiveTreeComponents.ActiveItems,
+      {}
+    ]
+  ]);
 
   constructor(rootApi: RootApiInterface) {
     this.rootApi = rootApi;
@@ -167,7 +176,10 @@ export default class FETreeApi {
   updateActiveIndexTreeItem(item: basicTreeItem, type: ActiveTreeComponents, isActive: boolean): void {
     const itemCategory = this.activeIndexTree.get(type);
 
-    if (!itemCategory) throw("Error during updating single index tree item, no such category");
+    if (!itemCategory) {
+      console.warn('Error during updating single index tree item, no such category', item.type);
+      throw("Error during updating single index tree item, no such category, check logs");
+    }
 
     if (isActive) {
       itemCategory[item.id] = {
