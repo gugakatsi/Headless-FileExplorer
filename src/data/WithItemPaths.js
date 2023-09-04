@@ -3,6 +3,7 @@
 import { STANDART_FOLDER } from "./index"
 import type {tree, treeItemId, treeItemPath} from "../types/FETree";
 import type {itemPathGeneratorOptions} from "../types/FEOptions";
+import {FileItemTypes, ItemTypes} from "../types";
 
 const defaultWithItemsPathsOpts = {
   generateIds: true,
@@ -29,7 +30,7 @@ export const withItemPaths = (treeData: tree, path: treeItemPath = [], opts: ite
       itemPath: (!generatePaths && item.itemPath) ? item.itemPath : newPath,
     };
 
-    if (item.type === STANDART_FOLDER && item.children) {
+    if (item.type === ItemTypes.STANDART_FOLDER && item.children) {
       newItem.children = withItemPaths(item.children, [...newPath, 'children'], options);
     }
 

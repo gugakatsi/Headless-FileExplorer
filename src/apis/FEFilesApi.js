@@ -24,7 +24,7 @@ import { deepClone } from "@domql/utils";
 import type {
   basicTreeItem,
   treeItemId,
-  treeItemPath
+  treeItemPath, treeItemType
 } from "../types/FETree";
 import type {
   createItemOptions,
@@ -49,9 +49,12 @@ import {
   TreeRenameEvents,
   TreeToggleEvents
 } from "../types/FEEvents";
+import {ItemTypes} from "../types/FEFiles";
+import {File} from "@babel/core";
+import {ActiveTreeComponents} from "../types/FETree";
 
 export default class FEFilesApi {
-  rootApi: RootApiInterface // TODO intro flow interfaces ?
+  rootApi: RootApiInterface;
 
   CALLBACKS: operationCallbacks = {
     'RENAME': {
@@ -61,7 +64,7 @@ export default class FEFilesApi {
         let itemToUpdate = this.rootApi.treeApi.findItem(id)
         itemToUpdate.title = item.title.length > 1 ? item.title : itemToUpdate.title; // clean this up
 
-        const command = item.type === STANDART_FOLDER ? DirItemCommand.GO_F_IDLE : ItemCommand.GO_F_IDLE;
+        const command = item.type === ItemTypes.STANDART_FOLDER ? DirItemCommand.GO_F_IDLE : ItemCommand.GO_F_IDLE;
         itemToUpdate = this.rootApi.stateApi.transition(itemToUpdate, command);
         this.rootApi.treeApi.setItem(id, itemToUpdate);
 
@@ -71,7 +74,7 @@ export default class FEFilesApi {
         this.rootApi.eventsApi.triggerEvent(
           {
             eventName: TreeRenameEvents.TE_ITEM_RENAMED,
-            subEventName: item.type === STANDART_FOLDER ? TreeRenameEvents.TE_FOLDER_RENAMED : TreeRenameEvents.TE_FILE_RENAMED,
+            subEventName: item.type === ItemTypes.STANDART_FOLDER  ? TreeRenameEvents.TE_FOLDER_RENAMED : TreeRenameEvents.TE_FILE_RENAMED,
           },
           {
             // itemBefore: { ? }
@@ -98,8 +101,8 @@ export default class FEFilesApi {
           return;
         }
 
-        const creationType = item.type === CFO_NEW_FILE ? STANDART_FILE : STANDART_FOLDER;
-        let createdItem = FEDataApi.getDataForItem(
+        const creationType: treeItemType = item.type === ItemTypes.CFO_NEW_FILE ? ItemTypes.STANDART_FILE : ItemTypes.STANDART_FOLDER;
+        let createdItem: Object = FEDataApi.getDataForItem(
           creationType,
           {
             ...this.rootApi.stateApi.initState({
@@ -108,6 +111,10 @@ export default class FEFilesApi {
             title: item.title,
           }
         );
+        createdItem = {
+          ...createdItem,
+          id,
+        };
 
         // this.rootApi.treeApi.deleteItem(itemPath);
         this.rootApi.treeApi.setItem(id, createdItem);
@@ -116,7 +123,7 @@ export default class FEFilesApi {
         this.rootApi.eventsApi.triggerEvent(
           {
             eventName: TreeCreateEvents.TE_ITEM_CREATED,
-            subEventName: item.type === STANDART_FOLDER ? TreeCreateEvents.TE_FOLDER_CREATED : TreeCreateEvents.TE_FILE_CREATED,
+            subEventName: item.type === ItemTypes.STANDART_FOLDER ? TreeCreateEvents.TE_FOLDER_CREATED : TreeCreateEvents.TE_FILE_CREATED,
           },
           {
             // itemBefore: { ? }
@@ -143,24 +150,24 @@ export default class FEFilesApi {
     const item = this.rootApi.treeApi.findItem(id);
 
     let command: TreeItemCommand;
-    if (item.type === STANDART_FOLDER) {
+    if (item.type === ItemTypes.STANDART_FOLDER) {
       command = item.cstate === FOLDER_C_STATE_EXPANDED ? DirItemCommand.GO_C_IDLE : DirItemCommand.GO_C_EXPAND;
       this.rootApi.treeApi.updateActiveIndexTreeItem(
         item,
-        'activeDirItems', // TODO
+        ActiveTreeComponents.ActiveDirItems,
         command === DirItemCommand.GO_C_EXPAND,
       );
-    } else if (item.type === STANDART_FILE) {
+    } else if (item.type === ItemTypes.STANDART_FILE) {
       command = item.cstate === FILE_C_STATE_ACTIVE ? ItemCommand.GO_C_IDLE : ItemCommand.GO_C_ACTIVE;
       this.rootApi.treeApi.updateActiveIndexTreeItem(
         item,
-        'activeItems', // TODO
+        ActiveTreeComponents.ActiveItems,
         command === ItemCommand.GO_C_ACTIVE,
       );
     }
 
     if (!command) {
-      throw Error('No toggle() command found for ' + item.type);
+      throw Error('No toggle() command found for');
     }
 
     const updatedItem = this.rootApi.stateApi.transition(item, command);
@@ -173,7 +180,7 @@ export default class FEFilesApi {
     this.rootApi.eventsApi.triggerEvent(
       {
         eventName: TreeToggleEvents.TE_ITEM_TOGGLED,
-        subEventName: item.type === STANDART_FOLDER ? TreeToggleEvents.TE_FOLDER_TOGGLED : TreeToggleEvents.TE_FILE_TOGGLED,
+        subEventName: item.type === ItemTypes.STANDART_FOLDER ? TreeToggleEvents.TE_FOLDER_TOGGLED : TreeToggleEvents.TE_FILE_TOGGLED,
       },
       {
         itemCreated: updatedItem,
@@ -181,8 +188,7 @@ export default class FEFilesApi {
     );
   }
 
-  // TODO export createType
-  create(createType: createTreeItem, id: treeItemId, opts?: createItemOptions = {}) {
+  create(createType: ItemTypes, id: treeItemId, opts?: createItemOptions = {}) {
     const {
       newItemPathOverride
     } = opts;
@@ -238,7 +244,7 @@ export default class FEFilesApi {
     this.rootApi.eventsApi.triggerEvent(
       {
         eventName: TreeCreateEvents.TE_ITEM_CREATED,
-        subEventName: createType === CFO_NEW_FOLDER ? TreeCreateEvents.TE_CFO_INPUT_CREATED : TreeCreateEvents.TE_CF_INPUT_CREATED,
+        subEventName: createType === ItemTypes.CFO_NEW_FOLDER ? TreeCreateEvents.TE_CFO_INPUT_CREATED : TreeCreateEvents.TE_CF_INPUT_CREATED,
       },
       {
         itemCreated: inputFieldItem,
@@ -251,21 +257,26 @@ export default class FEFilesApi {
     // 5. Callback: Sort Folder/Subfiles which it will be
   }
 
-  delete(id: treeItemId) {
+  delete(id: treeItemId): void {
     // 1. Delete Folder/File with It's children from Tree
     // 2. Sort Folders or Files
     // 3. Update tree
 
     // this.rootApi.treeApi.deleteItem(itemPath); // maybe not ?
     let updatedItem = this.rootApi.treeApi.findItem(id);
+
+    if (!updatedItem) {
+      throw Error("No item for id " + id);
+    }
+
     const command = (): TreeItemCommand => {
       switch(updatedItem.type) {
-        case STANDART_FILE:
+        case ItemTypes.STANDART_FOLDER:
           return ItemCommand.GO_FC_DELETED;
-        case STANDART_FOLDER:
+        case ItemTypes.STANDART_FILE:
           return DirItemCommand.GO_FC_DELETED;
         default:
-          throw Error('Unable to find type' + updatedItem.type);
+          throw Error('No such type in system to find command for - <type> <id>');
       }
     }
     updatedItem = this.rootApi.stateApi.transition(updatedItem, command());
@@ -276,7 +287,7 @@ export default class FEFilesApi {
     this.rootApi.eventsApi.triggerEvent(
       {
         eventName: TreeDeleteEvents.TE_ITEM_DELETED,
-        subEventName: updatedItem.type === STANDART_FOLDER ? TreeDeleteEvents.TE_FOLDER_DELETED : TreeDeleteEvents.TE_FILE_DELETED,
+        subEventName: updatedItem.type === ItemTypes.STANDART_FOLDER ? TreeDeleteEvents.TE_FOLDER_DELETED : TreeDeleteEvents.TE_FILE_DELETED,
       },
       {
         itemDeleted: updatedItem,
@@ -288,7 +299,7 @@ export default class FEFilesApi {
     let itemToUpdate = this.rootApi.treeApi.findItem(id);
 
     // FIXME map for such kind of things to be flowy
-    let command = itemToUpdate.type === STANDART_FOLDER ? DirItemCommand.GO_F_RENAME : ItemCommand.GO_F_RENAME;
+    let command = itemToUpdate.type === ItemTypes.STANDART_FOLDER ? DirItemCommand.GO_F_RENAME : ItemCommand.GO_F_RENAME;
     itemToUpdate = this.rootApi.stateApi.transition(itemToUpdate, command);
 
     this.rootApi.treeApi.setItem(id, itemToUpdate);

@@ -24,9 +24,10 @@ export type props = {
 
 export type clipboardProvider = Object;
 
-// TODO eventHandler func
+export type eHandlerCallback = (event: event, eventData: eventData) => void;
+
 export type eHandler = {
-  default: (event: event, eventData: eventData) => void,
+  default: eHandlerCallback,
 }
 
 export type eventHandler = Map<TreeEvent, eHandler>

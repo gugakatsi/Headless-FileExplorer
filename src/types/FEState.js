@@ -4,7 +4,7 @@
 // type - ENUM of folder cstate/fstate
 // type - ENUM of input cstate/fstate
 // type - COMMAND enum  ?
-import type {basicTreeItem, treeItemState} from "./FETree";
+import type {basicTreeItem, treeItemState, treeItemType} from "./FETree";
 import {
   FOLDER_C_STATE_DELETED,
   FOLDER_C_STATE_EXPANDED,
@@ -65,7 +65,5 @@ export type itemInitialStates = {
   fstate: treeItemState,
 }
 
-export type treeItemStateMap = {
-  [key: string]: itemStateMachine,
-}
+export type treeItemStateMap = Map<treeItemType, itemStateMachine>
 

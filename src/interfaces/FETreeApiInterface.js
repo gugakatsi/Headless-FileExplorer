@@ -8,8 +8,9 @@ import type {
   activeTree,
   basicTreeItem,
   tree,
-  treeIdMap, treeItemId, treeItemPath, treeItemType
+  treeIdMap, treeItemId, treeItemPath, treeItemSkeleton, treeItemType
 } from '../types/FETree';
+import {ActiveTreeComponents} from "../types/FETree";
 
 export interface FETreeApiInterface {
   rootApi: RootApiInterface;
@@ -32,7 +33,7 @@ export interface FETreeApiInterface {
 
   setItem(id: treeItemId, item: basicTreeItem): void;
 
-  createItem(itemPath: treeItemPath, item: basicTreeItem): void;
+  createItem(itemPath: treeItemPath, item: basicTreeItem | treeItemSkeleton): void; // it just create by itemPath so i think treeItemSkeleton valid
 
   deleteItem(id: treeItemId): void;
 
@@ -43,6 +44,6 @@ export interface FETreeApiInterface {
 
   collectActiveItems(tree: tree): activeTree;
 
-  updateActiveIndexTreeItem(item: basicTreeItem, type: treeItemType, wentActive: boolean): void;
+  updateActiveIndexTreeItem(item: basicTreeItem, type: ActiveTreeComponents, isActive: boolean): void;
 
 }

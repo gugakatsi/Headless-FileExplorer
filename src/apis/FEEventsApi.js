@@ -20,7 +20,7 @@ export default class FEEventsApi {
     }
 
     if (!this.rootApi.injectedProps.eventHandler.get(eventName)) {
-      throw Error('FEEvents Error no such event'); // FIXME maybe console.error ?
+      throw Error('FEEvents Error no such event');
     }
 
     // $FlowIgnore

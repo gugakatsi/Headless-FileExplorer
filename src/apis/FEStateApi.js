@@ -47,7 +47,7 @@ import {
   CFO_NEW_FOLDER
 } from "../data";
 
-import {DirItemCommand, InputItemCommand, ItemCommand} from "../types";
+import {ItemTypes, DirItemCommand, InputItemCommand, ItemCommand} from "../types";
 import type {RootApiInterface} from "../interfaces/RootApiInterface";
 
 export default class FEStateApi {
@@ -106,7 +106,7 @@ export default class FEStateApi {
       fstate: FOLDER_STATE_IDLE,
       cstate: FOLDER_C_STATE_IDLE,
     },
-    fstate: { // TODO make it statemachinish or remove
+    fstate: {
       'idle': 'IDLE',
       'renaming': 'RENAMING',
     },
@@ -168,7 +168,7 @@ export default class FEStateApi {
       fstate: FILE_STATE_IDLE,
       cstate: FILE_C_STATE_IDLE,
     },
-    fstate: { // TODO make it statemachinish
+    fstate: {
       'idle': 'IDLE',
       'renaming': 'RENAMING',
     },
@@ -249,7 +249,7 @@ export default class FEStateApi {
       fstate: INPUT_STATE_IDLE,
       cstate: INPUT_C_STATE_IDLE,
     },
-    fstate: { // TODO make it statemachinish
+    fstate: {
       'idle': 'IDLE',
       'valid': 'VALID_INPUT',
       'invalid': 'INVALID_INPUT',
@@ -260,34 +260,48 @@ export default class FEStateApi {
     },
   };
 
-  static treeItemMap: treeItemStateMap = {
-    ['INPUT_SLOT']: FEStateApi.INPUT_STATES,
-    [STANDART_FOLDER]: FEStateApi.FOLDER_STATES,
-    [STANDART_FILE]: FEStateApi.FILE_STATES,
-    [CFO_NEW_FILE]: FEStateApi.INPUT_STATES,
-    [CFO_NEW_FOLDER]: FEStateApi.INPUT_STATES,
-  }
+  static treeItemMap: treeItemStateMap = new Map([
+    [
+      ItemTypes.INPUT_SLOT,
+      FEStateApi.INPUT_STATES
+    ],
+    [
+      ItemTypes.STANDART_FOLDER,
+      FEStateApi.FOLDER_STATES
+    ],
+    [
+      ItemTypes.STANDART_FILE,
+      FEStateApi.FILE_STATES
+    ],
+    [
+      ItemTypes.CFO_NEW_FILE,
+      FEStateApi.INPUT_STATES
+    ],
+    [
+      ItemTypes.CFO_NEW_FOLDER,
+      FEStateApi.INPUT_STATES
+    ],
+  ]);
 
   constructor(rootApi: RootApiInterface) {
     this.rootApi = rootApi;
   }
 
   initState(item: treeItemSkeleton): itemInitialStates {
-    if (!FEStateApi.treeItemMap[item.type]) {
-      throw Error("Error no such type of tree item type")
-    }
-    return FEStateApi.treeItemMap[item.type].initialState;
+    const typeMappedData = FEStateApi.treeItemMap.get(item.type);
+    if (!typeMappedData) throw Error("Error no data for item type");
+    return typeMappedData.initialState;
   }
 
-  transition(item: basicTreeItem, command: TreeItemCommand): basicTreeItem { // TODO command enum
-    if (!item.fstate || !item.cstate) {
-      throw Error("Error required states not avbl");
-    }
-    const commandFn = FEStateApi.treeItemMap[item.type].commands.get(command);
+  transition(item: basicTreeItem, command: TreeItemCommand): basicTreeItem {
+    if (!item.fstate || !item.cstate) throw Error("Error no required state attributes (cstate, fstate) in item");
 
-    if (!commandFn) {
-      throw Error('Error no required transition in <commands>');
-    }
+    const mappedTransitionData = FEStateApi.treeItemMap.get(item.type);
+    if (!mappedTransitionData) throw Error(`Error, transtiion data not found for item`);
+
+    const commandFn = mappedTransitionData.commands.get(command);
+
+    if (!commandFn) throw Error('Error no required transition in <commands> for item');
 
     return commandFn(item);
   }

@@ -10,6 +10,7 @@ import type {
   pasteItemOptions
 } from "../types/FEFiles";
 import type {treeItemId} from "../types/FETree";
+import {ItemTypes} from "../types/FEFiles";
 
 export interface FEFilesApiInterface {
   rootApi: RootApiInterface;
@@ -18,7 +19,8 @@ export interface FEFilesApiInterface {
 
   toggleItem(id: treeItemId, options?: toggleItemOptions): void;
 
-  create(createType: createTreeItem, id: treeItemId, opts?: createItemOptions): void;
+  // TODO ItemTypes -> createItemTypes 
+  create(createType: ItemTypes, id: treeItemId, opts?: createItemOptions): void;
 
   delete(id: treeItemId): void;
 

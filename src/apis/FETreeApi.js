@@ -34,10 +34,12 @@ import type {
   treeIdMap,
   treeItemId,
   treeItemPath,
-  treeItemType
+  treeItemType, treeItemSkeleton
 } from "../types/FETree";
 import type {RootApiInterface} from "../interfaces/RootApiInterface";
 import {TreeEvents} from "../types/FEEvents";
+import {ActiveTreeComponents} from "../types/FETree";
+import { ItemTypes } from "../types";
 
 export default class FETreeApi {
   rootApi: RootApiInterface
@@ -48,14 +50,8 @@ export default class FETreeApi {
   // activeFolders: [ {}, {}, {} ], activeFiles: [ {}, {}, {} ]
   // Update on each tree change - Linear function which filters/remarks active items
   // - Optimized function XYZ
-  activeTree: activeTree = {
-    activeDirItems: [],
-    activeItems: [],
-  };
-  activeIndexTree: activeIndexTree = {
-    activeDirItems: {},
-    activeItems: {}
-  };
+  activeTree: activeTree = new Map([]);
+  activeIndexTree: activeIndexTree = new Map([]);
 
   constructor(rootApi: RootApiInterface) {
     this.rootApi = rootApi;
@@ -94,26 +90,39 @@ export default class FETreeApi {
     delete this.treeIdMap[item.id];
   }
 
+  // TODO sort DirItems ? Rename func , refactor as said
   updateActiveTree() {
     this.activeTree = this.collectActiveItems(this.tree);
 
-    this.activeTree.activeItems = this.activeTree.activeItems.sort((a, b) => {
-      if (
-        this.activeIndexTree['activeItems'][a.id].globalActiveIndex >
-        this.activeIndexTree['activeItems'][b.id].globalActiveIndex
-      ) {
-        return 1;
-      }
+    const sortActiveItems = (itemType: ActiveTreeComponents) => {
+      const items = this.activeTree.get(itemType);
+      if (!items) throw("Error during sorting, no such type of items in ActiveTree");
 
-      if (
-        this.activeIndexTree['activeItems'][a.id].globalActiveIndex <
-        this.activeIndexTree['activeItems'][b.id].globalActiveIndex
-      ) {
-        return -1;
-      }
+      return items.sort((a, b) => {
+        const itemCategory = this.activeIndexTree.get(itemType);
 
-      return 0;
-    });
+        if (!itemCategory) throw Error("No such item category in ActiveIndexTree");
+
+        const itemA = itemCategory[a.id];
+        const itemB = itemCategory[b.id];
+
+        if (!itemA) throw Error(`Error in sort, Item with id ${a.id} not found`)
+        if (!itemB) throw Error(`Error in sort, Item with id ${b.id} not found`)
+
+        if (itemA.globalActiveIndex > itemB.globalActiveIndex) {
+          return 1;
+        } else if (itemA.globalActiveIndex < itemB.globalActiveIndex) {
+          return -1;
+        }
+
+        return 0;
+      })
+    };
+
+    this.activeTree.set(
+      ActiveTreeComponents.ActiveItems,
+      sortActiveItems(ActiveTreeComponents.ActiveItems)
+    );
   }
 
   collectActiveItems(tree: tree): activeTree {
@@ -121,7 +130,7 @@ export default class FETreeApi {
     let activeItems: activeTreeItems = [];
 
     tree.forEach((treeItem: basicTreeItem, i) => {
-      if (treeItem.type === STANDART_FOLDER) {
+      if (treeItem.type === ItemTypes.STANDART_FOLDER) {
 
         if (treeItem.cstate === FOLDER_C_STATE_EXPANDED) {
           activeDirItems.push({
@@ -134,35 +143,46 @@ export default class FETreeApi {
 
         if (treeItem.children.length > 0) {
           const collectedActiveItems = this.collectActiveItems(treeItem.children);
-          activeDirItems = [...activeDirItems, ...collectedActiveItems.activeDirItems];
-          activeItems = [...activeItems, ...collectedActiveItems.activeItems];
+          activeDirItems = [...activeDirItems, ...collectedActiveItems.get(ActiveTreeComponents.ActiveDirItems) || []];
+          activeItems = [...activeItems, ...collectedActiveItems.get(ActiveTreeComponents.ActiveItems) || []];
         }
 
-      } else if (treeItem.type === STANDART_FILE && treeItem.cstate === FILE_C_STATE_ACTIVE) {
+      } else if (treeItem.type === ItemTypes.STANDART_FILE && treeItem.cstate === FILE_C_STATE_ACTIVE) {
         activeItems.push(treeItem);
       }
     });
 
-    return {
-      activeDirItems,
-      activeItems,
-    }
+    return new Map([
+      [
+        ActiveTreeComponents.ActiveDirItems,
+        activeDirItems,
+      ],
+      [
+        ActiveTreeComponents.ActiveItems,
+        activeItems,
+      ]
+    ])
   }
 
-  updateActiveIndexTreeItem(item: basicTreeItem, type: treeItemType, wentActive: boolean) {
-    if (wentActive) {
-      this.activeIndexTree[type][item.id] = {
-        globalActiveIndex: Object.keys(this.activeIndexTree[type]).length + 1,
+  updateActiveIndexTreeItem(item: basicTreeItem, type: ActiveTreeComponents, isActive: boolean): void {
+    const itemCategory = this.activeIndexTree.get(type);
+
+    if (!itemCategory) throw("Error during updating single index tree item, no such category");
+
+    if (isActive) {
+      itemCategory[item.id] = {
+        globalActiveIndex: Object.keys(itemCategory).length + 1,
       };
       return;
     }
 
-    delete this.activeIndexTree[type][item.id];
-    // reindex after delete!
-    Object.keys(this.activeIndexTree[type]).forEach((k, i) => {
-      this.activeIndexTree[type][k] = {
-        ...this.activeTree[type][k],
-        globalActiveIndex: this.activeIndexTree[type][k].globalActiveIndex - 1,
+    // isNotActive
+    delete itemCategory[item.id];
+    // reindex after delete
+    Object.keys(itemCategory).forEach((k, i) => {
+      itemCategory[k] = {
+        ...itemCategory[k],
+        globalActiveIndex: itemCategory[k].globalActiveIndex - 1,
       }
     });
   }
@@ -190,18 +210,18 @@ export default class FETreeApi {
 
     this.updateActiveTree();
 
-    // this.rootApi.eventsApi.triggerEvent(
-    //   {
-    //     eventName: TE_TREE_UPDATED,
-    //   },
-    //   {
-    //     itemPath: itemPath,
-    //     item: value,
-    //   }
-    // )
+    this.rootApi.eventsApi.triggerEvent(
+      {
+        eventName: TreeEvents.TE_TREE_ITEM_SET,
+        subEventName: TreeEvents.TE_TREE_ITEM_SET
+      },
+      {
+        item: itemToUpdate,
+      }
+    )
   }
 
-  createItem(itemPath: treeItemPath, item: basicTreeItem) {
+  createItem(itemPath: treeItemPath, item: basicTreeItem | treeItemSkeleton) {
     setItemByPath(itemPath, item, this.tree);
   }
 
@@ -244,7 +264,7 @@ export default class FETreeApi {
     const item: basicTreeItem = this.findItem(id);
     if (!item) return;
 
-    if (item.type === STANDART_FOLDER && item.children) {
+    if (item.type === ItemTypes.STANDART_FOLDER && item.children) {
       item.children = item.children.sort(sortingFunc);
       this.setItem(id, item);
       return;
@@ -264,7 +284,6 @@ export default class FETreeApi {
     // Because sorting let's array item lose refs FIXME add option forceupdated?
     this.setTree(this.tree);
 
-    // FIXME
     this.rootApi.eventsApi.triggerEvent(
       {
         eventName: TreeEvents.TE_TREE_ITEM_SORT,

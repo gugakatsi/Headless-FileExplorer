@@ -1,17 +1,22 @@
 // @flow
 
 // type feBasicData - type, title
-// TODO EXPORT TO ANOTHER feItemType - ENUM folder, file, input...
 
-import type {basicTreeItem, treeItemType} from "./FETree";
+import type {tree, basicTreeItem, treeItemType, treeItemState} from "./FETree";
 
 export type treeItemBasicData = {
   type: treeItemType,
   title: string,
-  children?: Array<basicTreeItem>
+  children?: tree
 }
 
-export type treeItemTypeDataMap = {
-  [key: string]: treeItemBasicData,
+export type treeItemBasicFilledData = {
+  type: treeItemType,
+  title: string,
+  cstate: treeItemState,
+  fstate: treeItemState,
+  children?: tree
 }
+
+export type treeItemTypeDataMap = Map<treeItemType, treeItemBasicData>
 

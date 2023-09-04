@@ -11,3 +11,5 @@ export const STANDART_FILE_DEPRECATED = 'section';
 
 export const STANDART_FOLDER = 'STANDART_FOLDER';
 export const STANDART_FILE = 'STANDART_FILE';
+
+export const INPUT_SLOT = 'INPUT_SLOT';

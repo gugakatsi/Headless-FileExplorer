@@ -14,13 +14,15 @@
 // type - treeItemId
 // type - treeItemPath
 // type -
+import {CreateItemTypes, FileItemTypes, ItemTypes} from "./FEFiles";
+
 export type treeItemId = string;
 
 export type treeItemPath = Array<string | number>;
 
 export type treeItemState = string;
 
-export type treeItemType = string;
+export type treeItemType = ItemTypes;
 
 export type treeItemPayload = string;
 
@@ -35,7 +37,7 @@ export type treeItemSkeleton = {
   title?: string,
 
   payload?: treeItemPayload;
-  children?: tree, // FIXME
+  children?: tree,
 };
 
 export type basicTreeItem = {
@@ -50,7 +52,7 @@ export type basicTreeItem = {
   title: string,
 
   payload?: treeItemPayload;
-  children?: tree, // FIXME
+  children?: tree,
 }
 
 export type tree = Array<basicTreeItem>
@@ -59,22 +61,21 @@ export type treeIdMap = {
   [key: treeItemId]: basicTreeItem,
 }
 
+export enum ActiveTreeComponents {
+  ActiveItems,
+  ActiveDirItems,
+}
+
 export type activeTreeItem = basicTreeItem;
 
 export type activeTreeItems = Array<activeTreeItem>;
 
-export type activeTree = {
-  activeItems: activeTreeItems,
-  activeDirItems: activeTreeItems,
-}
+export type activeTree = Map<ActiveTreeComponents, activeTreeItems>;
 
-export type activeIndexTreeItem = basicTreeItem & { globalActiveIndex: string };
+export type activeIndexTreeItem = { globalActiveIndex: number };
 
 export type activeIndexTreeItems = {
   [key: treeItemId]: activeIndexTreeItem,
 }
 
-export type activeIndexTree = {
-  activeItems: activeIndexTreeItems,
-  activeDirItems: activeIndexTreeItems,
-}
+export type activeIndexTree = Map<ActiveTreeComponents, activeIndexTreeItems>
