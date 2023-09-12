@@ -162,7 +162,7 @@ function App() {
 
   const updateNavigationState = (event, eventData) => {
     const { tree, activeTree } = event;
-    setNavigationFiles(activeTree.activeItems)
+    setNavigationFiles(activeTree.get('ActiveItems'))
   }
 
   const onFeTreeUpdate = (event, eventData) => {
