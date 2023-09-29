@@ -1,7 +1,6 @@
 // @flow
 
 import type { treeItemPath } from "./FETree";
-import {CFO_NEW_FILE, CFO_NEW_FOLDER} from "../data";
 
 // type - toggleItem() --> opts { treeRootStateUpdate }
 // type - create() --> opts { treeRootUpdate, newItemPathOverride }

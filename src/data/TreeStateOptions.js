@@ -1,6 +1,7 @@
 // @flow
 
 /* File file and component states */
+// File and component states
 export const FILE_STATE_RENAME = 'FS_RENAME';
 export const FILE_STATE_DELETE = 'FS_DELETE';
 export const FILE_STATE_PASTE = 'FS_PASTE';
@@ -8,29 +9,71 @@ export const FILE_STATE_COPY = 'FS_COPY';
 export const FILE_STATE_IDLE = 'FS_IDLE';
 export const FILE_STATE_DELETED = 'FS_DELETED';
 
+export const FILE_F_STATE_OPTIONS = [
+  FILE_STATE_RENAME,
+  FILE_STATE_DELETE,
+  FILE_STATE_PASTE,
+  FILE_STATE_COPY,
+  FILE_STATE_IDLE,
+  FILE_STATE_DELETED
+];
+
 export const FILE_C_STATE_IDLE = 'FS_C_IDLE';
 export const FILE_C_STATE_ACTIVE = 'FS_C_ACTIVE';
 export const FILE_C_STATE_DELETED = 'FS_C_DELETED';
 
-/* Folder file and component states */
+export const FILE_C_STATE_OPTIONS = [
+  FILE_C_STATE_IDLE,
+  FILE_C_STATE_ACTIVE,
+  FILE_C_STATE_DELETED
+];
+
+// Folder file and component states
 export const FOLDER_STATE_IDLE = 'FOS_IDLE';
 export const FOLDER_STATE_RENAME = 'FOS_RENAME';
 export const FOLDER_STATE_DELETE = 'FOS_DELETE';
 export const FOLDER_STATE_DELETED = 'FOS_DELETED';
 
+export const FOLDER_F_STATE_OPTIONS = [
+  FOLDER_STATE_IDLE,
+  FOLDER_STATE_RENAME,
+  FOLDER_STATE_DELETE,
+  FOLDER_STATE_DELETED
+];
+
 export const FOLDER_C_STATE_IDLE = 'FOS_C_IDLE';
 export const FOLDER_C_STATE_EXPANDED = 'FOS_C_EXPANDED';
 export const FOLDER_C_STATE_DELETED = 'FOS_C_DELETED';
 
-/* Input file and component states */
+export const FOLDER_C_STATE_OPTIONS = [
+  FOLDER_C_STATE_IDLE,
+  FOLDER_C_STATE_EXPANDED,
+  FOLDER_C_STATE_DELETED
+];
+
+// Input file and component states
 export const INPUT_STATE_HIDDEN = 'IN_HIDDEN';
 export const INPUT_STATE_VALID = 'IN_VALID_INPUT';
 export const INPUT_STATE_INVALID = 'IN_INVALID_INPUT';
 export const INPUT_STATE_IDLE = 'IN_IDLE';
 export const INPUT_STATE_LOCKED = 'IN_LOCKED';
 
+export const INPUT_F_STATE_OPTIONS = [
+  INPUT_STATE_HIDDEN,
+  INPUT_STATE_VALID,
+  INPUT_STATE_INVALID,
+  INPUT_STATE_IDLE,
+  INPUT_STATE_LOCKED
+];
+
 export const INPUT_C_STATE_LOCKED = 'IN_C_LOCKED';
 export const INPUT_C_STATE_HIDDEN = 'IN_C_HIDDEN';
 export const INPUT_C_STATE_IDLE = 'IN_C_IDLE';
 export const INPUT_C_STATE_TYPING = 'IN_C_TYPING';
 
+export const INPUT_C_STATE_OPTIONS = [
+  INPUT_C_STATE_LOCKED,
+  INPUT_C_STATE_HIDDEN,
+  INPUT_C_STATE_IDLE,
+  INPUT_C_STATE_TYPING
+];

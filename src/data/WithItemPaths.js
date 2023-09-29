@@ -10,7 +10,7 @@ const defaultWithItemsPathsOpts = {
   generatePaths: true,
 };
 
-  export const generateId = (): treeItemId => {
+export const generateId = (): treeItemId => {
   return Date.now().toString(36) + Math.random().toString(36).substring(2, 5);
 }
 

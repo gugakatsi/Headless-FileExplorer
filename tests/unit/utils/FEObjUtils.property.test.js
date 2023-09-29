@@ -17,4 +17,44 @@
 // 4. args: ( path: Array<Number>, obj: Object ) - ( 1. FC should generate <Tree> 2. FC should generate Array<Number | Mix> so we can test ERROR cases as well
 // 5. same as #4 !But = ( 1. FC should generate mixed type of obj ( string, object, boolean )
 // 6. same as #5 !But = ( 1. FC should generate Mixed value in same manner as obj in #5 )
+const { test, fc } = require('@fast-check/jest');
 
+const { MultiKeyValue } = require("../../../packages/hefe-node/utils/FEObjUtils");
+
+describe('MultiKeyValue() getting bombed by random possible Keys and random possible Values', () => {
+  test.prop(
+    [
+      fc.uniqueArray(fc.string({ minLength: 1 }), { maxLength: 55, minLength: 1 }),
+      fc.oneof(fc.string(), fc.integer(), fc.object(), fc.boolean(), fc.array())
+    ],
+    {}
+  )(
+    'Just bombs args',
+    (KeysArray, RandomValues) => {
+      const multiKeyedValueObj = MultiKeyValue(KeysArray, RandomValues);
+      const objKeys = Object.keys(multiKeyedValueObj);
+
+      expect(objKeys).toEqual(KeysArray);
+    }
+  )
+});
+
+describe('MultiKeyMapValue() getting bombed by random possible Keys and random possible Values', () => {
+
+});
+
+describe('MergeObjects() getting bombed by random possible Map1, Map2', () => {
+
+});
+
+describe('deleteItemByPath() getting bombed by random possible path: Array<Number>, obj: Tree', () => {
+
+});
+
+describe('findItemByPath() getting bombed by random possible Tree, path: Array<Number>', () => {
+
+});
+
+describe('setItemByPath() getting bombed by random possible Tree, path: Array<Number>, value: Anything', () => {
+
+});

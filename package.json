@@ -13,9 +13,11 @@
   "author": "Guga Katsiashvili",
   "license": "ISC",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "babel src/ -d lib/",
-    "prepublish": "npm run build",
+    "test": "jest --show-seed",
+    "build-esm-and-node": "",
+    "build-esm": "babel src/ -d packages/hefe-esm/",
+    "build-node": "babel packages/hefe-esm/ --out-dir packages/hefe-node/ --plugins=@babel/plugin-transform-modules-commonjs --presets=@babel/preset-env",
+    "prepublish": "npm run build-esm-and-node",
     "publish": "npm version patch && npm run prepublish && npm publish",
     "flow": "flow"
   },
@@ -25,9 +27,13 @@
     "flow-enums-runtime": "latest"
   },
   "devDependencies": {
-    "@babel/cli": "latest",
-    "@babel/core": "latest",
+    "@babel/cli": "^7.23.0",
+    "@babel/core": "^7.23.0",
+    "@babel/plugin-transform-modules-commonjs": "^7.23.0",
+    "@babel/preset-env": "^7.22.20",
     "@babel/preset-flow": "latest",
-    "flow-bin": "latest"
+    "@fast-check/jest": "^1.7.3",
+    "flow-bin": "latest",
+    "jest": "^29.7.0"
   }
 }
