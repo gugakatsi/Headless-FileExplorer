@@ -6,5 +6,5 @@
 // Will need to make FileExploreTestWrapper, TreeApiWrapper....
 // Convenient way to gather list of COMMANDS in one var -> ? 1. Introduce DEBUG var, if (DEBUG) commandList.putMySelf 2. Manually 3. Introduce Commands which will be at top of classes and than manually easily stick them up, merge lists
 
-
-
+// Sketch FileExploreApi wrapped
+//

@@ -111,7 +111,7 @@ export const setItemByPath = (path, value, obj) => {
     } else {
       if (acc[key] === undefined) {
         // Check next key to determine whether to create an array or an object
-        let nextKey = keys[idx + 1];
+        let nextKey = path[idx + 1];
         if (Number.isInteger(parseInt(nextKey)) && parseInt(nextKey) == nextKey) {
           acc[key] = [];
         } else {

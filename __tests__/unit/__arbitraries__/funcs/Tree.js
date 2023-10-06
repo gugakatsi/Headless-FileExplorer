@@ -1,40 +1,22 @@
-const {
-  data,
-} = require("../../../../lib");
-
-const {
-  STANDART_FILE,
-  STANDART_FOLDER,
-  INPUT_SLOT,
-} = data.TreeItemOptions
-
-const {
-  CFO_NEW_FILE,
-  CFO_NEW_FOLDER,
-} = data.CreateFileOptions
-
-const {
-  FILE_C_STATE_OPTIONS,
-  FILE_F_STATE_OPTIONS,
-  FOLDER_C_STATE_OPTIONS,
-  FOLDER_F_STATE_OPTIONS,
-  INPUT_C_STATE_OPTIONS,
-  INPUT_F_STATE_OPTIONS,
-  FILE_STATE_IDLE,
-  FILE_C_STATE_IDLE,
-  FOLDER_STATE_IDLE,
-  FOLDER_C_STATE_IDLE
-} = data.TreeStateOptions;
-
-const {
-  withItemPaths
-} = data.WithItemPaths;
-
 // Tree id, itemPath helper func
 // How ?
 // recursively iterate tree N - times
 // and grab all id's and itemPaths as we can
-const FakeSmallTree = [
+const {
+  STANDART_FOLDER,
+  STANDART_FILE,
+  INPUT_SLOT,
+} = require("../../../../packages/hefe-node/data/TreeItemOptions");
+
+const {
+  FOLDER_C_STATE_IDLE,
+  FOLDER_STATE_IDLE,
+  FILE_STATE_IDLE,
+  FILE_C_STATE_IDLE,
+} = require("../../../../packages/hefe-node/data/TreeStateOptions");
+const {deleteItemByPath} = require("../../../../packages/hefe-node/utils/FEObjUtils");
+
+exports.FakeSmallTree = [
   {
     title: 'SCRIPTS',
     type: STANDART_FOLDER,
@@ -106,9 +88,12 @@ exports.grabIdsAndItemPathsFromTree = (
 
   for (const item in tree) {
     const node = tree[item];
-    console.log('node', node);
+
     idStorage.push(node.id);
-    itemPathStorage.push(node.itemPath);
+    itemPathStorage.push({
+      id: node.id,
+      itemPath: node.itemPath,
+    });
 
     if (node.type === STANDART_FOLDER && node.children) {
       if (node.children.length > 0) {
@@ -126,3 +111,19 @@ exports.grabIdsAndItemPathsFromTree = (
     itemPathStorage
   }
 }
+
+// const treeToDel = [
+//   {
+//     type: 'INPUT_SLOT',
+//     title: '',
+//     id: 'lnde8j5jbj0',
+//     itemPath: [ '0' ]
+//   }
+// ];
+//
+// deleteItemByPath([ 0 ])
+//
+// console.log(
+//   'TREE',
+//   treeToDel
+// )

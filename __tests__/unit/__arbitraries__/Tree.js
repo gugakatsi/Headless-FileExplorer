@@ -13,7 +13,27 @@
 // 4. You can't have multi CREATE_TYPE items ( how are we gonna see this )
 // 5. Payload can be anything JSON.stringify-able
 
-import { fc } from '@fast-check/jest';
+const { test, fc } = require('@fast-check/jest');
+
+const {
+  STANDART_FILE,
+  STANDART_FOLDER,
+  INPUT_SLOT,
+} = require("../../../packages/hefe-node/data/TreeItemOptions");
+const {
+  CFO_NEW_FILE,
+  CFO_NEW_FOLDER,
+} = require("../../../packages/hefe-node/data/CreateFileOptions");
+const {
+  FILE_C_STATE_OPTIONS,
+  FILE_F_STATE_OPTIONS,
+  FOLDER_F_STATE_OPTIONS,
+  FOLDER_C_STATE_OPTIONS,
+  INPUT_F_STATE_OPTIONS,
+  INPUT_C_STATE_OPTIONS,
+} = require("../../../packages/hefe-node/data/TreeStateOptions");
+
+
 
 // Will be wrapped in FC.record later
 const treeItemTypesSettings = () => fc.constantFrom(STANDART_FILE, STANDART_FOLDER, INPUT_SLOT);
@@ -58,17 +78,17 @@ const treeBasicDataSettingsGenerator = (itemType) => {
 
 const treeBasicDataSettings = (dataSettings) => fc.record(dataSettings);
 
-const treeFileItemStateSettings = fc.record({
+const treeFileItemStateSettings = () => fc.record({
   cstate: fc.constantFrom(FILE_C_STATE_OPTIONS),
   fstate: fc.constantFrom(FILE_F_STATE_OPTIONS),
 });
 
-const treeFolderItemStateSettings = fc.record({
+const treeFolderItemStateSettings = () => fc.record({
   cstate: fc.constantFrom(FOLDER_C_STATE_OPTIONS),
   fstate: fc.constantFrom(FOLDER_F_STATE_OPTIONS),
 });
 
-const treeInputItemStateSettings = fc.record({
+const treeInputItemStateSettings = () => fc.record({
   cstate: fc.constantFrom(INPUT_C_STATE_OPTIONS),
   fstate: fc.constantFrom(INPUT_F_STATE_OPTIONS),
 });
@@ -90,22 +110,39 @@ const treeFileItemPayload = () => fc.oneof(fc.string(), fc.integer(), fc.object(
 //   }),
 // })).self;
 
-const { tree } = fc.letrec((tie) => ({
-  // Warning: In version 2.x and before, there is no automatic control over the depth of the generated data-structures.
-  // As a consequence to avoid your data-structures to be too deep, it is highly recommended to add the constraint `depthFactor`
-  // onto your usages of `option` and `oneof` and to put the arbitrary without recursion first.
-  // In version 3.x, `depthSize` (previously `depthFactor`) and `withCrossShrink` will be enabled by default.
-  tree: fc.oneof({ depthSize: 'medium', withCrossShrink: true }, tie('parentNode'), tie('childNode')),
-  parentNode: fc.record({
-    type: STANDART_FOLDER,
-    title: fc.string(),
-    children: fc.array(tie('tree'), { minLength: 0, maxLength: 50, depthSize: 'medium' }),
-  }),
-  childNode: fc.record({
-    type: fc.oneof(STANDART_FILE, INPUT_SLOT),
-    title: fc.string(),
-  }),
-}));
+const binaryTreeWithMaxDepth = (maxDepth) => {
+  const { tree } = fc.letrec((tie) => ({
+    leaf: fc.record({
+      value: fc.integer(),
+      left: fc.constant(null),
+      right: fc.constant(null),
+    }),
+    node: fc.record({ value: fc.integer(), left: tie('tree'), right: tie('tree') }),
+    tree: fc.oneof({ maxDepth }, tie('leaf'), tie('node')),
+  }));
+  return tree;
+};
+
+const treeWithMaxDepth = (maxDepth = 0) => {
+  const { tree } = fc.letrec((tie) => ({
+    // Warning: In version 2.x and before, there is no automatic control over the depth of the generated data-structures.
+    // As a consequence to avoid your data-structures to be too deep, it is highly recommended to add the constraint `depthFactor`
+    // onto your usages of `option` and `oneof` and to put the arbitrary without recursion first.
+    // In version 3.x, `depthSize` (previously `depthFactor`) and `withCrossShrink` will be enabled by default.
+    tree: fc.oneof({ maxDepth, depthSize: "small", depthIdentifier: "tree" }, tie('parentNode'), tie('childNode')),
+    parentNode: fc.record({
+      type: fc.constantFrom(STANDART_FOLDER),
+      title: fc.string(),
+      children: fc.constantFrom([]),
+    }),
+    childNode: fc.record({
+      type: fc.oneof(fc.constantFrom(STANDART_FILE), fc.constantFrom(INPUT_SLOT)),
+      title: fc.string(),
+    },),
+  }))
+
+  return tree;
+}
 
 const treeSettings = () => fc.array(
   {
@@ -114,3 +151,18 @@ const treeSettings = () => fc.array(
     depthSize: 'medium', // MAYBE WILL NOT WORK FIXME
   }
 );
+
+module.exports = {
+  treeItemTypesSettings,
+  treeCreateTypeSettings,
+  treeBasicDataSettingsGenerator,
+
+  treeBasicDataSettings,
+  treeWithMaxDepth,
+
+  binaryTreeWithMaxDepth,
+  treeFileItemStateSettings,
+  treeFolderItemStateSettings,
+  treeInputItemStateSettings,
+  treeFileItemPayload
+}

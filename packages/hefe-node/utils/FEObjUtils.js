@@ -136,7 +136,7 @@ var setItemByPath = exports.setItemByPath = function setItemByPath(path, value, 
     } else {
       if (acc[key] === undefined) {
         // Check next key to determine whether to create an array or an object
-        var nextKey = keys[idx + 1];
+        var nextKey = path[idx + 1];
         if (Number.isInteger(parseInt(nextKey)) && parseInt(nextKey) == nextKey) {
           acc[key] = [];
         } else {
