@@ -2,6 +2,8 @@
 
 /* File file and component states */
 // File and component states
+import {INPUT_SLOT, STANDART_FILE, STANDART_FOLDER} from "./TreeItemOptions";
+
 export const FILE_STATE_RENAME = 'FS_RENAME';
 export const FILE_STATE_DELETE = 'FS_DELETE';
 export const FILE_STATE_PASTE = 'FS_PASTE';
@@ -77,3 +79,22 @@ export const INPUT_C_STATE_OPTIONS = [
   INPUT_C_STATE_IDLE,
   INPUT_C_STATE_TYPING
 ];
+
+// State types
+export const STATE_TYPE_C = 'COMPONENT';
+export const STATE_TYPE_F = 'FILE';
+
+export const TREE_ITEM_TYPE_MAPPED_STATES: Object = {
+  [STANDART_FOLDER]: {
+    [STATE_TYPE_C]: FOLDER_C_STATE_OPTIONS,
+    [STATE_TYPE_F]: FOLDER_F_STATE_OPTIONS,
+  },
+  [STANDART_FILE]: {
+    [STATE_TYPE_C]: FILE_C_STATE_OPTIONS,
+    [STATE_TYPE_F]: FOLDER_F_STATE_OPTIONS,
+  },
+  [INPUT_SLOT]: {
+    [STATE_TYPE_C]: INPUT_C_STATE_OPTIONS,
+    [STATE_TYPE_F]: INPUT_F_STATE_OPTIONS,
+  }
+};

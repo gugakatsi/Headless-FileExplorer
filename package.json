@@ -14,7 +14,7 @@
   "license": "ISC",
   "scripts": {
     "test": "jest --show-seed",
-    "build-esm-and-node": "",
+    "build-esm-and-node": "npm run build-esm && npm run build-node",
     "build-esm": "babel src/ -d packages/hefe-esm/",
     "build-node": "babel packages/hefe-esm/ --out-dir packages/hefe-node/ --plugins=@babel/plugin-transform-modules-commonjs --presets=@babel/preset-env",
     "prepublish": "npm run build-esm-and-node",

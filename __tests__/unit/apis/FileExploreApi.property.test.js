@@ -14,4 +14,15 @@
 
 // FC tasks: injected props, defaultProps, initOptions, props
 
+/*
 
+Randomly generated eventHandler
+ bomb with randomly generated eventHandler -> random action
+
+*/
+
+describe('Randomly generated eventHandler', () => {
+  test('bomb with randomly generated eventHandler -> random action', () => {
+    //
+  });
+});

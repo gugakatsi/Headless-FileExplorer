@@ -30,15 +30,70 @@ const {
   FOLDER_F_STATE_OPTIONS,
   FOLDER_C_STATE_OPTIONS,
   INPUT_F_STATE_OPTIONS,
-  INPUT_C_STATE_OPTIONS,
+  INPUT_C_STATE_OPTIONS, TREE_ITEM_TYPE_MAPPED_STATES, STATE_TYPE_F, STATE_TYPE_C,
 } = require("../../../packages/hefe-node/data/TreeStateOptions");
+const {
+  TREE_EVENTS,
+} = require("../../../packages/hefe-node/data/TreeEvents");
+const {TREE_TYPE_MAPPED_STATE_COMMANDS, filterStateCommandsByType} = require("../../../packages/hefe-node/data/TreeItemStateCommands");
 
 
 
 // Will be wrapped in FC.record later
-const treeItemTypesSettings = () => fc.constantFrom(STANDART_FILE, STANDART_FOLDER, INPUT_SLOT);
+const randomTreeItemTypeArbs = () => {
+  return fc.oneof(
+    fc.constantFrom(STANDART_FILE),
+    fc.constantFrom(STANDART_FOLDER),
+    fc.constantFrom(INPUT_SLOT)
+  )
+}
 
-const treeCreateTypeSettings = () => fc.constantFrom(CFO_NEW_FILE, CFO_NEW_FOLDER);
+const randomTreeCreateItemTypeArbs = () => {
+  return fc.oneof(
+    fc.constantFrom(CFO_NEW_FOLDER),
+    fc.constantFrom(CFO_NEW_FILE),
+  )
+}
+
+const randomTreeEvent = () => {
+  const randomEventsFC = TREE_EVENTS.map((eventName) => {
+    return fc.constantFrom(eventName)
+  });
+  return fc.oneof(...randomEventsFC);
+}
+
+// TODO what if i want from all states
+const randomTreeItemState = (itemType, stateType) => { // stateType 'COMPONENT' or 'FILE'
+  const states = TREE_ITEM_TYPE_MAPPED_STATES[itemType][stateType];
+  const fcStates = states.map((state) => {
+    return fc.constantFrom(state);
+  });
+
+  return fc.oneof(...fcStates);
+}
+
+const randomTreeItemCommand = (itemType, commandType = 'all') => { // filter = 'all', 'c', 'f'
+  // TODO extract command as well
+  const commands = TREE_TYPE_MAPPED_STATE_COMMANDS[itemType];
+  const filteredCommands = commandType === 'all' ?
+    commands : filterStateCommandsByType(commandType);
+  // TODO maybe extract out
+  const fcCommands = filteredCommands.map((command) => {
+    return fc.constantFrom(command);
+  })
+
+  return fc.oneof(...fcCommands);
+};
+
+const basicTreeItemWithRandomStateAndData = (itemType) => {
+  return fc.record({
+    type: fc.constantFrom(itemType),
+    title: fc.string({ minLength: 3 }),
+    fstate: randomTreeItemState(itemType, STATE_TYPE_F),
+    cstate: randomTreeItemState(itemType, STATE_TYPE_C),
+    children: fc.constantFrom([]), // not required anywhere else other than sfolder but hack it
+  })
+};
 
 const treeBasicDataSettingsGenerator = (itemType) => {
   switch (itemType) {
@@ -153,8 +208,13 @@ const treeSettings = () => fc.array(
 );
 
 module.exports = {
-  treeItemTypesSettings,
-  treeCreateTypeSettings,
+  randomTreeItemState,
+  randomTreeItemCommand,
+  basicTreeItemWithRandomStateAndData,
+  randomTreeEvent,
+
+  randomTreeItemTypeArbs,
+  randomTreeCreateItemTypeArbs,
   treeBasicDataSettingsGenerator,
 
   treeBasicDataSettings,

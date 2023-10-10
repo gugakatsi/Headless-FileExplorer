@@ -8,4 +8,46 @@
 // 2. EditFileOptions{} has correct  shape - ( modes, array, kv )
 // 3. EditFileOptions{} shape is in sync with itself and remaining helper vars
 // 4. EditFolderOptions{} same as efo
-// Refactor.5. EditFolderOptions{}.getter throws error when it doesn't have mapped prop
+
+/*
+
+Exports required vars
+ exports XYZ for ...
+
+EditFileOptions{} has correct shape
+ modes
+
+ array
+
+ kv
+
+EditFileOptions{} behaves correctly
+  throws error if no mapped prop
+
+*/
+
+describe('Exports required vars', () => {
+  test('exports XYZ for ...', () => {
+    //
+  });
+});
+
+describe('EditFileOptions{} has correct shape', () => {
+  test('modes', () => {
+    //
+  });
+
+  test('array', () => {
+    //
+  });
+
+  test('kv', () => {
+    //
+  });
+});
+
+describe('EditFileOptions{} behaves correctly', () => {
+  test('throws error if no mapped prop', () => {
+    //
+  });
+});

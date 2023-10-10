@@ -40,3 +40,59 @@
 
 // INTEGRATION
 // 1. Any flow from FEFilesApi
+
+/*
+
+Bombing setTree() with random tree(s){} and checking sync with treeIdMap
+  bombing setTree and checking idMap{} sync
+
+Bombing insertTreeIdMap() with args
+  bombing with random args
+
+Bombing removeTreeIdMap() with args
+  bombing with random args
+
+Bombing and checking sync with updateActiveTree()
+  toggleing random items in tree
+
+  check sync with activeIndexTree
+
+Bombs sortItem()
+  bombing with random id
+
+
+*/
+
+describe('Bombing setTree() with random tree(s){} and checking sync with treeIdMap', () => {
+  test('bombing setTree and checking idMap{} sync', () => {
+    //
+  });
+});
+
+describe('Bombing insertTreeIdMap() with args', () => {
+  test('bombing with random args', () => {
+    //
+  });
+});
+
+describe('Bombing removeTreeIdMap() with args', () => {
+  test('bombing with random args', () => {
+    //
+  });
+});
+
+describe('Bombing and checking sync with updateActiveTree()', () => {
+  test('toggleing random items in tree', () => {
+    //
+  });
+
+  test('check sync with activeIndexTree', () => {
+    //
+  });
+});
+
+describe('Bombs sortItem()', () => {
+  test('bombing with random id', () => {
+    //
+  });
+});

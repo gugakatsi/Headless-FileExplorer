@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">96.55% </span>
+                <span class="strong">84.48% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>56/58</span>
+                <span class='fraction'>49/58</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">55% </span>
+                <span class="strong">53.33% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>11/20</span>
+                <span class='fraction'>8/15</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">90.9% </span>
+                <span class="strong">63.63% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>10/11</span>
+                <span class='fraction'>7/11</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">96.55% </span>
+                <span class="strong">84.48% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>56/58</span>
+                <span class='fraction'>49/58</span>
             </div>
         
             
@@ -131,7 +131,7 @@
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">6x</span>
@@ -139,19 +139,19 @@
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-yes">5x</span>
-<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
@@ -188,27 +188,27 @@ var _FEObjUtils = require("../utils/FEObjUtils");
 var _types = require("../types");
 var _class;
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol &amp;&amp; "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; }<span class="branch-0 cbranch-no" title="branch not covered" > : <span class="fstat-no" title="function not covered" >function (o) { return o &amp;&amp; "function" == typeof Symbol &amp;&amp; o.constructor === Symbol &amp;&amp; o !== Symbol.prototype ? "symbol" : typeof o; },</span></span> _typeof(o); }
-function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) <span class="branch-0 cbranch-no" title="branch not covered" >{ throw new TypeError("Cannot call a class as a function"); } }</span>
+<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }</span></span>
 function _defineProperties(target, props) { for (var i = 0; i &lt; props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor); } }
 function _createClass(Constructor, protoProps, staticProps) { if (protoProps) <span class="branch-0 cbranch-no" title="branch not covered" >_defineProperties(Constructor.prototype, protoProps); i</span>f (staticProps) _defineProperties(Constructor, staticProps); Object.defineProperty(Constructor, "prototype", { writable: false }); return Constructor; }
 function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) <span class="branch-0 cbranch-no" title="branch not covered" >{ Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } </span>else { obj[key] = value; } return obj; }
 function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol"<span class="branch-0 cbranch-no" title="branch not covered" > ? key </span>: String(key); }
 function _toPrimitive(input, hint) { if (_typeof(input) !== "object"<span class="branch-0 cbranch-no" title="branch not covered" > || input === null)</span> return input<span class="branch-0 cbranch-no" title="branch not covered" >; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String<span class="branch-0 cbranch-no" title="branch not covered" > </span>: Number)</span>(input); } // Get initial datas for treeItem(s)
 var FEDataApi = exports["default"] = /*#__PURE__*/function () {
-  function FEDataApi(rootApi) {
-    _classCallCheck(this, FEDataApi);
-    this.rootApi = rootApi;
-  }
+<span class="fstat-no" title="function not covered" >  function FEDataApi(rootApi) {</span>
+<span class="cstat-no" title="statement not covered" >    _classCallCheck(this, FEDataApi);</span>
+<span class="cstat-no" title="statement not covered" >    this.rootApi = rootApi;</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
 &nbsp;
   // TODO merging maybe not good idea ?
   _createClass(FEDataApi, null, [{
     key: "getDataForItem",
-    value: function getDataForItem(type, prefilledData) {
-      if (!FEDataApi.typeMap.get(type)) <span class="branch-0 cbranch-no" title="branch not covered" >{</span>
+    value: <span class="fstat-no" title="function not covered" >function getDataForItem(type, prefilledData) {</span>
+<span class="cstat-no" title="statement not covered" >      if (!FEDataApi.typeMap.get(type)) {</span>
 <span class="cstat-no" title="statement not covered" >        throw Error('Error no such type tree item data' + prefilledData);</span>
 <span class="cstat-no" title="statement not covered" >      }</span>
-      return (0, _FEObjUtils.mergeObjects)(FEDataApi.typeMap.get(type), prefilledData);
-    }
+<span class="cstat-no" title="statement not covered" >      return (0, _FEObjUtils.mergeObjects)(FEDataApi.typeMap.get(type), prefilledData);</span>
+<span class="cstat-no" title="statement not covered" >    }</span>
   }]);
   return FEDataApi;
 }();
@@ -241,7 +241,7 @@ _defineProperty(FEDataApi, "typeMap", new Map([[_types.ItemTypes.INPUT_SLOT, _cl
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2023-10-06T12:30:40.481Z
+                at 2023-10-10T17:56:45.830Z
             </div>
         <script src="../prettify.js"></script>
         <script>

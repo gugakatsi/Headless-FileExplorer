@@ -171,15 +171,15 @@ describe('FEDataApi has mapped the primary static data(s) to correctly paired ty
 
 describe('Dynamic', () => {
   test('getDataForItem throws error if any of arguments not provided', () => {
-    const withoutArg = FEDataApi.getDataForItem(undefined, { title: '...', type: INPUT_SLOT });
-    const withoutArg2 = FEDataApi.getDataForItem(INPUT_SLOT, undefined);
+    const withoutArg = () => FEDataApi.getDataForItem(undefined, { title: '...', type: INPUT_SLOT });
+    const withoutArg2 = () => FEDataApi.getDataForItem(INPUT_SLOT, undefined);
 
     expect(withoutArg).toThrow();
     expect(withoutArg2).toThrow();
   });
 
   test("getDataForItem throws error if typeMap doesn't contain any value for it", () => {
-    const nonExistingTreeItemType = FEDataApi.getDataForItem('NEW_NON_EXISTING_TYPE', { title: 'hello' });
+    const nonExistingTreeItemType = () => FEDataApi.getDataForItem('NEW_NON_EXISTING_TYPE', { title: 'hello' });
     expect(nonExistingTreeItemType).toThrow();
   });
 

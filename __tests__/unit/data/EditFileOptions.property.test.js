@@ -1,1 +1,3 @@
-// Refactor.4. EditFileOptions{}.getter throws error when it doesn't have mapped prop
+describe('Bombs EditFileOptions{} with probable keys', () => {
+  // Bombs EditFileOptions mapper func with random selections
+})

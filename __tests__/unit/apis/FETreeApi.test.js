@@ -93,4 +93,329 @@
 // 1. Any dynamic feat added to api(s) affects tree
 // 2. Mostly adding tree item types
 // 3. Tracking tree/hash mutations across places
-// 4. Undo/Redo how can it be tested ? saving recording of each action ... .. . 
+// 4. Undo/Redo how can it be tested ? saving recording of each action ... .. .
+
+/*
+Skeleton is valid at a glance
+  Contains valid root API instance
+
+  Contains valid props and funcs
+
+Each func triggers a correct event
+  XYZ triggers when
+
+setTree() works correctly at a glance
+  changes tree
+
+  updates treeIdMap{} correctly
+
+  tree and treeIdMap{} are in sync
+
+updateTreeIdMap() works correctly at a glance
+  sets up hashmap{} correctly
+
+  is synced with initial tree[]
+
+  what if tree[] gets emptied
+
+insertsTreeIdMap() works correctly at a glance
+  inserts item in hashmap{}
+
+  throws error if item has no id
+
+  warns if item has missing required data
+
+removeTreeIdMap() works correctly at a glance
+  throws error if no ID
+
+updateActiveTree() works correctly at a glance
+  throws error if activeTree/activeIndexTree is undefined/null
+
+  throws error during sorting if unknown type of activeIndexTree component received
+
+  throws error during sorting if any of activeIndexTree item is undefined or not mapped
+
+  updates activeTree correctly ordered
+
+collectActiveItems() works correctly at a glance
+  throws error if tree is undefined or not array
+
+  in tree loop if any of item is not right shape / misses identifications throws error
+
+  returns correct map if correct args!
+
+updateActiveIndexTreeItem() works correctly at a glance
+  throws error if item is missing shape/IDs
+
+  throws error if no such category
+
+  throws errorISH if item isActive and already in itemCategory
+
+  throws error if item isNotActive and not in itemCategory
+
+  if item isActive set's correctly in itemCategory with globalActiveIndex
+
+  if item isNotActive deletes record in itemCategory and re-indexes correctly whole category
+
+findItem() works correctly at a glance
+  throws error if item has no ID
+
+  return item correctly if good args!
+
+  throws error if hashMap is undefined or not {}
+
+  throws error if tree is not valid
+
+findItemByPath() works correctly at a glance
+  same test cases as findItem
+
+  throws error if path is not [].length > 0 and contains only nums
+
+setItem() works correctly at a glance
+  throws error if no item with id
+
+  throws error if updated item is not correct shape
+
+  throws error if tree not valid
+
+  updates item correctly if valid args!
+
+createItem() works correctly at a glance
+  throws error if args not valid
+
+  throws error if tree not valid
+
+deleteItem() works correctly at a glance
+  throws error if ID not valid or no item with such ID
+
+  throws error if tree/hashmap not valid
+
+  throws error if item no in hashmap
+
+  if correct args removes from Tree/Hash
+
+sortItem() works correctly at a glance
+  throws error if no such item ID
+
+  stops func after going up 2x times
+
+  throws error if detects strange relationship ( parent of item is file )
+
+  sorts current or parent item
+
+*/
+
+describe('Skeleton is valid at a glance', () => {
+  test('Contains valid root API instance', () => {
+    //
+  });
+
+  test('Contains valid props and funcs', () => {
+    //
+  });
+});
+
+describe('Each func triggers a correct event', () => {
+  test('XYZ triggers when', () => {
+    //
+  });
+});
+
+describe('setTree() works correctly at a glance', () => {
+  test('changes tree', () => {
+    //
+  });
+
+  test('updates treeIdMap{} correctly', () => {
+    //
+  });
+
+  test('tree and treeIdMap{} are in sync', () => {
+    //
+  });
+});
+
+describe('updateTreeIdMap() works correctly at a glance', () => {
+  test('sets up hashmap{} correctly', () => {
+    //
+  });
+
+  test('is synced with initial tree[]', () => {
+    //
+  });
+
+  test('what if tree[] gets emptied', () => {
+    //
+  });
+});
+
+describe('insertsTreeIdMap() works correctly at a glance', () => {
+  test('inserts item in hashmap{}', () => {
+    //
+  });
+
+  test('throws error if item has no id', () => {
+    //
+  });
+
+  test('warns if item has missing required data', () => {
+    //
+  });
+});
+
+describe('removeTreeIdMap() works correctly at a glance', () => {
+  test('throws error if no ID', () => {
+    //
+  });
+});
+
+describe('updateActiveTree() works correctly at a glance', () => {
+  test('throws error if activeTree/activeIndexTree is undefined/null', () => {
+    //
+  });
+
+  test('throws error during sorting if unknown type of activeIndexTree component received', () => {
+    //
+  });
+
+  test('throws error during sorting if any of activeIndexTree item is undefined or not mapped', () => {
+    //
+  });
+
+  test('updates activeTree correctly ordered', () => {
+    //
+  });
+});
+
+describe('collectActiveItems() works correctly at a glance', () => {
+  test('throws error if tree is undefined or not array', () => {
+    //
+  });
+
+  test('in tree loop if any of item is not right shape / misses identifications throws error', () => {
+    //
+  });
+
+  test('returns correct map if correct args!', () => {
+    //
+  });
+});
+
+describe('updateActiveIndexTreeItem() works correctly at a glance', () => {
+  test('throws error if item is missing shape/IDs', () => {
+    //
+  });
+
+  test('throws error if no such category', () => {
+    //
+  });
+
+  test('throws errorISH if item isActive and already in itemCategory', () => {
+    //
+  });
+
+  test('throws error if item isNotActive and not in itemCategory', () => {
+    //
+  });
+
+  test("if item isActive set's correctly in itemCategory with globalActiveIndex", () => {
+    //
+  });
+
+  test('if item isNotActive deletes record in itemCategory and re-indexes correctly whole category', () => {
+    //
+  });
+});
+
+describe('findItem() works correctly at a glance', () => {
+  test('throws error if item has no ID', () => {
+    //
+  });
+
+  test('return item correctly if good args!', () => {
+    //
+  });
+
+  test('throws error if hashMap is undefined or not {}', () => {
+    //
+  });
+
+  test('throws error if tree is not valid', () => {
+    //
+  });
+});
+
+describe('findItemByPath() works correctly at a glance', () => {
+  test('same test cases as findItem', () => {
+    //
+  });
+
+  test('throws error if path is not [].length > 0 and contains only nums', () => {
+    //
+  });
+});
+
+describe('setItem() works correctly at a glance', () => {
+  test('throws error if no item with id', () => {
+    //
+  });
+
+  test('throws error if updated item is not correct shape', () => {
+    //
+  });
+
+  test('throws error if tree not valid', () => {
+    //
+  });
+
+  test('updates item correctly if valid args!', () => {
+    //
+  });
+});
+
+describe('createItem() works correctly at a glance', () => {
+  test('throws error if args not valid', () => {
+    //
+  });
+
+  test('throws error if tree not valid', () => {
+    //
+  });
+});
+
+describe('deleteItem() works correctly at a glance', () => {
+  test('throws error if ID not valid or no item with such ID', () => {
+    //
+  });
+
+  test('throws error if tree/hashmap not valid', () => {
+    //
+  });
+
+  test('throws error if item no in hashmap', () => {
+    //
+  });
+
+  test('if correct args removes from Tree/Hash', () => {
+    //
+  });
+});
+
+describe('sortItem() works correctly at a glance', () => {
+  test('throws error if no such item ID', () => {
+    //
+  });
+
+  test('stops func after going up 2x times', () => {
+    //
+  });
+
+  test('throws error if detects strange relationship ( parent of item is file )', () => {
+    //
+  });
+
+  test('sorts current or parent item', () => {
+    //
+  });
+});
+
