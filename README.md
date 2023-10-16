@@ -6,9 +6,11 @@ Headless explorer module, Dependless and simple. It is handy for building or pic
 
 ## Table Of Content
 
+- [Requirments](#requirments)
 - [Packages](#packages)
-    - [core packages](#core-packages)
-    - [framework spec, built on top hefe](#framework-packages)
+	- [Installation](#installation) 
+    - [Core packages](#core-packages)
+    - [Framework spec, built on top hefe](#framework-packages)
 - [Why HEFE ?](#why)
     - [headless](#headless)
     - [core](#core)
@@ -20,9 +22,37 @@ Headless explorer module, Dependless and simple. It is handy for building or pic
     - [issues](#issues)
     - [contributing](#contribute)
 
-## Installation
+## Features
+* Pure js, isolated from any kind of ui
+* Ejs, Cjs support, hop in any js environment!
+* Tree operations like: copy/paste, create, payload, sort...
+* W3 tree pattern support
+* Small api
+* Size: 1kb
 
-    npm i @hefe/core @hefe/w3helpers
+## Requirments
+Any environment ESM or Node friendly. HEFE comes with ejs, cjs support.
+
+For more info [js environments](#js-envs)
+
+## Packages
+
+### Installation
+Install core package first, it's core skeleton of exploring-tree just in pure js
+
+    npm i @hefe/core 
+
+If you're going to use it in web ecosystem, you might want W3 accessibility ( voice and keyboard support, aria-labels ) support, this packages is another skeleton but for w3support, pure isomoprhic js as well
+
+    npm i @hefe/w3helper
+
+Now you have to choose existing renderer lib built by community or build your own, for example, for react , we recommend:
+
+    npm i react-hefe-explorer-renderer
+Renderer, will stick with skeleton packages with subscription based model and more, [checkout this section](#renderer)
+
+[Check all framework speficic package list below](#Framework-specific). If you choose to built your own custom renderer, you have to use subscription based model or 2nd model , [checkout this section](#custom-renderer) for more...
+
 
 ### Core packages
 |name |  description | status |
@@ -40,7 +70,13 @@ Headless explorer module, Dependless and simple. It is handy for building or pic
 |react-native-grid-file-explorer | nav for mobile | good 
 
 ## Why HEFE 
-HEFE  is written in pure javascript and can be used on the web (esm) or on node (cjs) , From top level it has simple architecture: core - where core lib is, interface - where all communication interfaces are, this is the point where you can attach any js and suite your case.
+HEFE  is written in pure javascript and can be used on the web (esm) or on node (cjs) ecosystems, From top level it has simple architecture: core - where core lib is, interface - where all communication interfaces are, this is the point where you can attach any js and suite your case.
+
+Sticking ui with logic ( bussiness and otherwise ) results in: less predictable/less understandable module, chaos, overally hard to maintain and most important to scale it, test it.
+
+HEFE being isolated package, gives us opportunity to test it well, scale and maintain it overally well.
+
+From user/developer perspective, HEFE is pluginable, tested, scalable solution which can be used in multiple areas, alongside it's code is dead simple and pretty short.
 
 ![arch](https://github.com/gugakatsi/Headless-FileExplorer/blob/testing-jest-pt-1/docs/assets/core-sketch-1.png?raw=true)
 
@@ -146,8 +182,43 @@ Framework specific libraries are built on top of core, communicating via interfa
 
 ## Support and contact
 
-For issues and questions: [github issue tracker](https://github.com/gugakatsi/Headless-FileExplorer/issues) or [github disscussions](https://github.com/gugakatsi/Headless-FileExplorer/issues) 
+For issues and questions and must archived discussions: [github issue tracker](https://github.com/gugakatsi/Headless-FileExplorer/issues) and [github disscussions](https://github.com/gugakatsi/Headless-FileExplorer/issues) 
 
-Further more: [Twitter](https://github.com/gugakatsi/Headless-FileExplorer/issues) [discord](https://github.com/gugakatsi/Headless-FileExplorer/issues)
+Faster community: [Twitter](https://github.com/gugakatsi/Headless-FileExplorer/issues) [discord](https://github.com/gugakatsi/Headless-FileExplorer/issues)
 
 Checkout discord or [subscribe here](https://github.com/gugakatsi/Headless-FileExplorer/issues) if you want to get involved with project, sometimes we have discussions and weekly calls on specific subjects 
+
+## Project status
+
+Overally: Actively maintained, [Looking for contributers, anyone who can help ( contribute to code, doc , give valuable feedback ).](#contributing)
+
+Current project is tested, type checked and simple tree version is running inside doc of this library, there is stable versions of React, DOMQL, Choo, 
+
+Project is not yet stable in this ways:
+- Very nested trees 
+- Dragndrop support
+- Lazy loading
+
+I try to help any renderer maker, making their lib tested, type checked, more stable, [checkout framework contirbuters section](#contribute)
+
+Checkout roadmap [here](#roadmap)
+
+Note: Personally me I spend weekends on the project and 1-2 hrs per day, I'd be happy to find someone also interseted where this could project could go and be usefull in any ways.
+
+## Frequently asked questions
+
+* Which frameowrk hefe uses for rendering ( react, angular ... ) ? 
+   HEFE is pure js skeleton, is not based on any framework, you must stick some renderer through subscribtion based model , [checkout this section](#how-it-works)
+* What's required to have simplest renderer for hefe ?
+  [Tiniest simplest renderer example here](#tiny-renderer)
+* Is it only suitable for building file-explorers ?
+  No, it pretty usefull for building navigations, wizards and maybe duck farm game, [checkout examples and perspecitves view](#perspective-and-examples)
+* Is it prod ready ? How hardly it has been tested ?
+It's been unit, property, e2e, model based tested technically, from production side , it's been working inside documentation of this lib. Aim to integrate in prod apps users would use everyday, [Checkout this section](#please-use-this)
+
+## API
+
+## Roadmap
+
+## Contribute
+
