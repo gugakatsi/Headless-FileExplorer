@@ -9,8 +9,6 @@
 ![Static Badge](https://img.shields.io/badge/test-DOMQL-blue)
 ![Static Badge](https://img.shields.io/badge/test-Angular-blue)
 
-Short description:
-HEFE: Small, simple headless lib for building file-tree ui-s and not only, providing plugins and ecosystem of tools/renderer built on it. Good code = Simple dumb code.
 
 ## Shortcuts
 You are:
