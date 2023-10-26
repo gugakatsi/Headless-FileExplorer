@@ -9,20 +9,19 @@
 ![Static Badge](https://img.shields.io/badge/test-DOMQL-blue)
 ![Static Badge](https://img.shields.io/badge/test-Angular-blue)
 
-
 ## Shortcuts
 You are:
 * Who looks good file-tree library or tree-library which is heavily customizable
 	* [Description and philosphy](#description)
-	* [Packages](#packages)
-	* [Why hefe and headless](#why-hefe-and-headless)
-	* [Usage and examples](#usage-and-examples)
-	* [Getting started](#getting-started) 
+	* [Packages](#packages) (How & Why HEFE is organized into core, plugins, tools)
+	* [Why hefe and headless](#why-hefe-and-headless) (Benefits of using headless lib...) 
+	* [Usage and examples](#usage-and-examples) (codesanbox demos for various usages in different environments)
+	* [Getting started ](#getting-started) (Installation and setup flow to quickly get started or choose DIY way)
 	* [TOC](#table-of-content)
 * Who looks headless library to built own customized tool on it
-	* [Features](#features)
+	* [Features](#features) (What can HEFE really offer from dev perspective as well from consumer dev?)
 	* [Why hefe and headless](#why-hefe-and-headless)
-	* [How hefe works](#how-hefe-works) 
+	* [How hefe works](#how-hefe-works) (Quick overview how HEFE works internally with small code snippets)  
 	* [Usage and examples](#usage-and-examples) 
 	* [TOC](#table-of-content)
 * Wonderer 
@@ -32,7 +31,7 @@ You are:
 
 ## Description 
 
-HEFE is headless javascript module for building fileexplorer-tree like UI's (Other than fileexplorer tree ui's, we've built navigation, wizards and other tools on top of HEFE, quickly), It gives you [skeleton](#skeleton) and [operations for working with that skeleton](#skeleton) on top of that you can built anything, starting from file-explore-tree to navigation till who knows... It's NODE and ESM friendly, you can use it in any js environment, it has plugin api, so you can expand it's functionalities with community built plugins ([w3tree accessibility support, drag n drop and more...](#plugin-list)). Everything while keeping small simple API and dumb simple code. 
+HEFE is headless javascript module for building fileexplorer-tree like UI's (Other than fileexplorer tree ui's, we've built navigation, wizards and other tools on top of HEFE, quickly...), It gives you [skeleton](#skeleton) and [operations for working with that skeleton](#skeleton), on top of that you can built anything, starting from file-explore-tree to navigation till who knows... It's NODE and ESM friendly, you can use it in any js environment, it has plugin api, so you can expand it's functionalities with community built plugins ([w3tree accessibility support, drag n drop and more...](#plugin-list)). Everything while keeping small simple API and dumb simple code. 
 
 Currently project has just started, I am trieng to gather small community and any kind of contribution is welcome, HEFE is used by it's documentation's exploring tree and navigation ([Checkout case here](#hefe-doc-website-case)),  there is also built few imporatant/usefull [plugins](#plugins) and [other tools like react-file-explorer-tree](#hefe-tools) on top of hefe, so HEFE is currently checking itself and seeking where it can grow and how, how it can be usefull for community and something new could come out of it. You can checkout more about it at [PROJECT STATUS](#project-status) and [ROADMAP](#roadmap).
 
@@ -42,13 +41,13 @@ Here is my 'philosophy' for this project:
 * Good API = simple dumb api
 * Any kind of tests are good 
 
-Notes:
-* What is headless module  and what benefits it can give?
-* What do you mean by skeleton? 
-* Building file-explore-tree and navigation using HEFE blog 
-* W3 tree standart and HEFE 
-* API overview 
-* NODE and ESM
+To conclude:
+ * It has pretty small API (1300 LOC) and dumb simple code. 
+ * Tested from dev side (unit/property/model-based/e2e) and is in prod at <doc link
+ * It's headless lib, basically provides logic to so you can provide your own heavilty costumized UI for any js environment, even game dev.
+ * Not limited to build only file-tree like UI components
+ * It also has plugin api, they extend its functionality (dragNdrop, w3tree accessiblity)
+ * If you're looking for maybe full featured file-tree(with UI...) checkout [this list](#tools) for tools like: react-file-tree - description, domql-file-tree...
 
 
 ## Table Of Content
