@@ -9,9 +9,34 @@
 ![Static Badge](https://img.shields.io/badge/test-DOMQL-blue)
 ![Static Badge](https://img.shields.io/badge/test-Angular-blue)
 
+Short description:
+HEFE: Small, simple headless lib for building file-tree ui-s and not only, providing plugins and ecosystem of tools/renderer built on it. Good code = Simple dumb code.
+
+## Shortcuts
+You are:
+* Who looks good file-tree library or tree-library which is heavily customizable
+	* [Description and philosphy](#description)
+	* [Packages](#packages)
+	* [Why hefe and headless](#why-hefe-and-headless)
+	* [Usage and examples](#usage-and-examples)
+	* [Getting started](#getting-started) 
+	* [TOC](#table-of-content)
+* Who looks headless library to built own customized tool on it
+	* [Features](#features)
+	* [Why hefe and headless](#why-hefe-and-headless)
+	* [How hefe works](#how-hefe-works) 
+	* [Usage and examples](#usage-and-examples) 
+	* [TOC](#table-of-content)
+* Wonderer 
+	* [Description and phisolophy](#description)
+	* [Why HEFE and headless](#why-hefe)
+	* [TOC](#TOC)
+
+## Description 
+
 HEFE is headless javascript module for building fileexplorer-tree like UI's (Other than fileexplorer tree ui's, we've built navigation, wizards and other tools on top of HEFE, quickly), It gives you [skeleton](#skeleton) and [operations for working with that skeleton](#skeleton) on top of that you can built anything, starting from file-explore-tree to navigation till who knows... It's NODE and ESM friendly, you can use it in any js environment, it has plugin api, so you can expand it's functionalities with community built plugins ([w3tree accessibility support, drag n drop and more...](#plugin-list)). Everything while keeping small simple API and dumb simple code. 
 
-Currently project has just started, I am trieng to gather small community and any kind of contribution is welcome, HEFE is used by it's documentation's exploring tree and navigation ([Checkout case here](#hefe-doc-website-case),  there is also built few imporatant/usefull [plugins](#plugins) and [other tools like react-file-explorer-tree](#hefe-tools) on top of hefe, so HEFE is currently checking itself and seeking where it can grow and how, how it can be usefull for community and something new could come out of it. You can checkout more about it at [PROJECT STATUS](#project-status) and [ROADMAP](#roadmap).
+Currently project has just started, I am trieng to gather small community and any kind of contribution is welcome, HEFE is used by it's documentation's exploring tree and navigation ([Checkout case here](#hefe-doc-website-case)),  there is also built few imporatant/usefull [plugins](#plugins) and [other tools like react-file-explorer-tree](#hefe-tools) on top of hefe, so HEFE is currently checking itself and seeking where it can grow and how, how it can be usefull for community and something new could come out of it. You can checkout more about it at [PROJECT STATUS](#project-status) and [ROADMAP](#roadmap).
 
 Here is my 'philosophy' for this project:
 * Good UI has logic separted from itself as much as possible, it's just RENDERER
@@ -29,30 +54,47 @@ Notes:
 
 
 ## Table Of Content
-
+- [Features](#features)
 - [Requirments](#requirments)
-- [Packages](#packages)
-	- [Installation](#installation) 
-    - [Core packages](#core-packages)
-    - [Framework spec, built on top hefe](#framework-packages)
-- [Why HEFE ?](#why)
-    - [headless](#headless)
-    - [core](#core)
-    - [interface](#interface)
+- [Getting started](#getting-started)
+	- [Install core](#installation)  
+	- [Install plugins (optional)](#installation) 
+	- [Install community built tool or build your own](#installation) 
+	- [What's next](#installation) 
 - [Usage and examples](#usage)
-    - [web framework example](#web-example)
-    - [game-dev example](#gamedev-example)
+    - [web framework file-tree example](#web-example)
+    - [navigaiton example](#navigaiton-example)
+    - [game-dev little farm example](#gamedev-example)
+- [Packages](#packages)
+    - [Core packages](#core-packages)
+    - [Plugins](#plugins)
+    - [Framework spec tools built on top of HEFE](#framework-packages)
+- [Why HEFE and headless module?](#why)
+- [How HEFE works overview](#how-hefe-works)
+- [Frequently asked questions](#faq)
+- [API](#API)
+- [Roadmap](#roadmap)
+- [Project status](#project-status)
+- [Contribute](#contribute)
+	- [Filling issues](#filling-issues)
+	- [Asking questions](#asking-questions)
+	- [Sending feedback](#sending-feedback)
+	- [Sharing resources](#sharing-resources)
+	- [Improving doc](#improving-doc)
+	- [Code](#code)
+	- [Developer plugin for HEFE](#develoepr-plugin)
+	- [Develop tool on top of HEFE](#developer-tool)
+- [Send feedback / Share your opinions](#send-feedback)
 - [Support and contact](#support)
-    - [issues](#issues)
-    - [contributing](#contribute)
+- [Notes](#notes)
 
 ## Features
+* Fully tested code unit/property/model-based/e2e
 * Simple dumb code and simple dumb api
 * Flexible enough to be build tools like: file-explorer-tree, transitioned-web-navigation.
 * Vanilla javascript with CJS and EJS support, use in any javascript environment.
 * 0 dependencies and still small
-* Fully tested
-* Plugin system (Extend functionality like w3 tree standart  tree)
+* Plugin system (Extend functionality like w3 tree standart  tree accessibility support)
 * Good documentation
 * 1kb bundle size
 
@@ -84,8 +126,6 @@ Let's say we want to have our explore tree for our doc website, at this stage we
 Renderer, will stick with skeleton packages with subscription based model and more, [checkout this section](#renderer)
 [Codesandbox link](#Codesandbox-React-Link)
 
-[Check all framework speficic package list below](#Framework-specific). If you choose to built your own custom renderer, you have to use subscription based model or 2nd model , [checkout this section](#custom-renderer) for more...
-
 ### Build your own tool on top of HEFE
 You can build your own tool on top of HEFE , maybe renderer, maybe navigation... [see list for inspiration](#built-on-top-of-hefe)
 
@@ -100,15 +140,25 @@ Usually those renderer, navigations and other tools, communicate with HEFE via `
 [HEFE in game dev?](#phaser-example)
 
 ## Packages
-TODO info about packages
+HEFE packages are split into 3:
+* Core which is **@hefe/core**, where core lib/api is and tools gets built on it
+* Plugins which are extensions for **core**, they are named in format of **@hefe/plugin-name**
+* Tools which are tools built on top of HEFE mostly built by community, they use @hefe/core and they might use any of @hefe plugins as well, like @hefe/w3-tree-accessibility for web-based tools, it grants w3accessibility to hefe-core.
 
-### Core packages
+HEFE packages work in sync, tools get built on top of HEFE, plugins get built to extend HEFE's functionality and therefore tool's funcitonalities as well.
+
+### Core 
 |name |  description | status |
 |--|--|--|
 | @hefe/core | core pure js api + interface | good
+
+### Plugins
+|name |  description | status |
+|--|--|--|
 |@hefe/w3helpers | w3 standart | good 
 
-### Framework specific ( built on top of HEFE )
+
+### Framework specific (built on top of HEFE)
 
 |name |  description | status | preview link |
 |--|--|--|--|
@@ -162,12 +212,12 @@ Each item must have following attributes (see flow-types for it>):
 
 If it is `STANDART_FOLDER`, it must have 3rd attribute, `children` as well.
 
-Each item in HEFE can be in many different states, like being idle, about to rename, selected, expanded, each type of item has it's own kind of states, for it's `fstate` and `cstate`, `fstate` represents file state, `cstate` - component state, here is the list:
+Each item in HEFE can be in many different states, like being idle, about to rename, selected, expanded, each type of item has it's own kind of states, we represent item's state in 2 attributes `fstate` and `cstate`, `fstate` represents file state, `cstate` - component state, here is the list:
 * `STANDART_FOLDER`: `cstate`-s could be: `FOLDER_STATE_IDLE`, `FOLDER_STATE_RENAME`, `FOLDER_STATE_DELETED`  `fstate`-s: `FOLDER_C_STATE_IDLE`, `FOLDER_C_STATE_EXPANDED`.
 
 To easily perceive this, let's say you've just loaded `tree` component inside your app, and all of your tree items are collapsed, that means all of those item's fstates are in `FOLDER_STATE_IDLE` state and cstate in `FOLDER_C_STATE_IDLE`, If you clicked one folders, it would `transition` to `FOLDER_C_STATE_EXPANDED`, than if you clicked to rename item, it would transition item's fstate into `FOLDER_STATE_RENAME`, cstate would remain same. For more info checkout link>.
 
-To conclude so far, HEFE relies it's presentation data on `tree` array structure which contains nested items, there is 5 types of tree items, each one has some must-have attributes and some extra data inside it, they also have states: fstate and cstate, item's change their cstate and fstate via `transitions`.
+To conclude so far, HEFE relies it's presentation data on `tree` array structure which contains nested items, there is 5 types of tree items, each one has some must-have attributes and some extra data inside it, they have 2 attributes to represent state: fstate and cstate, item's change their cstate and fstate via `transitions`.
 
 Everything in HEFE works around this `tree` and `items` inside it, so from this point of view, HEFE has to handle this things well:
 * Handle `tree` operations like: updating item, creating item, deleting item , which could be inside any depth of tree, considering any folder can sub-folders and that sub-folders as well sub-folders etc...
@@ -273,9 +323,9 @@ And let's initiate our HEFE instace via root api FETExplorerApi:
        },
     });
 
-We have subscribed `events` of HEFE, on important events, where we think it's crucial to update/refresh UI we update UI and state, we also pass `navigator.clipboard` as `clipboardProvider` in props, so when HEFE has to do copy/paste operations it rely on it.
+We have subscribed `events` of HEFE, on important events, where we think it's crucial to update/refresh UI we update UI and state, we also pass `navigator.clipboard` as `clipboardProvider` in props, so when HEFE's copy/paste operations it rely on it.
 
-Under the hood, passed `eventHandler` gets merged with `FEEXplore.defaultProps.eventHandler` and saved in `FEExplore.injectedProps`, `FEUserOperationApi` and `FETreeApi` do most crucial operations for HEFE(contain crucial functions), they use`FEEventsApi` to trigger proper events on each operation, `FEEventsApi` contains function `triggerEvent(ev: basicEvent | event, evData: eventData): void` which `eventName` from `ev` and tries to find callback for given event inside `rootApi.eventHandler`, if finds one calls it, otherwise throws error. 
+Under the hood, passed `eventHandler` gets merged with `FEEXplore.defaultProps.eventHandler` and saved in `FEExplore.injectedProps`, `FEUserOperationApi` and `FETreeApi` do most crucial operations for HEFE(contain crucial functions), they use`FEEventsApi` to trigger proper events on each operation, `FEEventsApi` contains function `triggerEvent(ev: basicEvent | event, evData: eventData): void` which extracts `eventName` from `ev` and tries to find callback for given event inside `rootApi.eventHandler`, if finds one calls it, otherwise throws error. 
 
       if (!this.rootApi.injectedProps.eventHandler) {
           throw Error('Missing eventHandler prop in ROOT');
@@ -332,13 +382,13 @@ Basically that's it, Checkout following links to get more sense of it:
 
 ## Frequently asked questions
 
-* Which frameowrk hefe uses for rendering ( react, angular ... ) ? 
+* Which frameowrk hefe uses for rendering ( react, angular ... )? 
    HEFE is pure js skeleton, is not based on any framework, you must stick some renderer through subscribtion based model , [checkout this section](#how-it-works)
-* What's required to have simplest renderer for hefe ?
+* What's required to have simplest renderer for hefe?
   [Tiniest simplest renderer example here](#tiny-renderer)
-* Is it only suitable for building file-explorers ?
+* Is it only suitable for building file-explorers?
   No, it pretty usefull for building navigations, wizards and maybe duck farm game, [checkout examples and perspecitves view](#perspective-and-examples)
-* Is it prod ready ? How hardly it has been tested ?
+* Is it prod ready? How hardly it has been tested?
 It's been unit, property, e2e, model based tested technically, from production side , it's been working inside documentation of this lib. Aim to integrate in prod apps users would use everyday, [Checkout this section](#please-use-this)
 
 ## API
@@ -688,7 +738,7 @@ Current doc/design/communication tasks are:
 * Gather feedback from any channels
 
 Current coding/design tasks are:
-* Typescript types ( we have flow types )
+* Typescript types (we have flow types)
 * TreeExplorer libraries for: Angular, Vue, Svelte, Vanilla DOM
 * Navigation libraries for: React, Vanilla DOM
 * Drag n drop plugin
@@ -708,7 +758,7 @@ Current coding/design tasks are:
 
 To checkout community built tool statuses, [checkout here](#community-built-tools)
 
-Overally: Actively maintained, [Looking for contributers, anyone who can help ( contribute to code, doc , give valuable feedback ).](#contributing)
+Overally: Actively maintained, [Looking for contributers, anyone who can help (contribute to code, doc , give valuable feedback).](#contributing)
 
 Current project is tested, type checked and simple tree version is running inside doc of this library, there is stable versions of React, DOMQL, Choo, 
 
@@ -717,7 +767,7 @@ Project is not yet stable in this ways:
 - Dragndrop support
 - Lazy loading
 
-I try to help any renderer maker, making their lib tested, type checked, more stable, [checkout framework contirbuters section](#contribute)
+I(and hope soon community) try to help any tool/plugin maker, making their lib tested, type checked, more stable, [checkout framework contirbuters section](#contribute)
 
 Checkout roadmap [here](#roadmap)
 
@@ -785,6 +835,9 @@ Join community.
 ## Notes
 
 ### Technical
+headless - 
+
+simple dumb code - 
 
 ### Documentation
 Tool makers - devs who are building tools on top of HEFE.
