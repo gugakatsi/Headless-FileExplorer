@@ -7,7 +7,7 @@
 
 ## Overview
 
-## What parts of Jest we are using inside the project 
+## What parts of Flow we are using inside the project 
 
 ## Technically how it's implemented and configured inside project
 
