@@ -19,7 +19,7 @@ You are:
 	* [Getting started ](#getting-started) (Installation and setup flow to quickly get started or choose DIY way)
 	* [TOC](#table-of-content)
 * Who looks headless library to built own customized tool on it
-	* [Features](#features) (What can HEFE really offer from dev perspective as well from consumer dev?)
+	* [Features](#features) (What can HEFE really offer from dev perspective as well from consumer dev perspective?)
 	* [Why hefe and headless](#why-hefe-and-headless)
 	* [How hefe works](#how-hefe-works) (Quick overview how HEFE works internally with small code snippets)  
 	* [Usage and examples](#usage-and-examples) 
