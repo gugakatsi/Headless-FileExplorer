@@ -222,6 +222,9 @@ The repository preserves the original implementation and serves as an experiment
 
 The library is not currently considered production-ready. Its API and internal architecture may change in future versions.
 
+> **Note:** This is the original experimental implementation from 2023. A modern, production-ready rewrite is planned with improved architecture, TypeScript support, and comprehensive test coverage. Stay tuned.
+
+
 ## License
 
 See the [LICENSE](./LICENSE) file for licensing information.
